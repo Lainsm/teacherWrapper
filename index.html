@@ -659,16 +659,17 @@
   .emoji-row {
     width: 100%;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 14px;
+    gap: clamp(6px, 2vw, 14px);
   }
   .emoji-btn {
-    width: clamp(70px, 16vw, 94px);
-    height: clamp(70px, 16vw, 94px);
+    width: clamp(50px, 14vw, 88px);
+    height: clamp(50px, 14vw, 88px);
+    flex-shrink: 0;
     padding: 0;
     border-radius: 50%;
-    font-size: clamp(2.1rem, 6vw, 2.9rem);
+    font-size: clamp(1.6rem, 5.4vw, 2.8rem);
     display: grid;
     place-items: center;
   }
@@ -944,9 +945,35 @@
     pointer-events: none;
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 600px) {
     .verdict-grid { grid-template-columns: 1fr; }
-    .actions.tri { display: flex; flex-wrap: wrap; justify-content: center; }
+    .actions.tri {
+      grid-template-columns: 1fr 1fr;
+      max-width: 360px;
+      margin-inline: auto;
+      gap: 12px;
+    }
+    .actions.tri > .btn-primary {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      justify-self: center;
+      width: 100%;
+    }
+    .actions.tri > :first-child:not(.btn-primary) {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: stretch;
+    }
+    .actions.tri > :last-child:not(.btn-primary) {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: stretch;
+    }
+    .actions.tri > :first-child.btn-primary + :last-child:not(.btn-primary) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: auto;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .lava, .slide, .hero-char { animation: none !important; }
@@ -1287,8 +1314,12 @@ const state = {
   slides: [],
   idx: 0,
   drafts: {}, // keyed by teacher.key
+  sentKeys: new Set(), // teacher keys already saved to intake
+  pendingQueue: new Map(), // completed teachers waiting to flush or retry
+  flushPromise: null,
   submittedBatch: null,
   saveStatus: null,
+  submitting: false,
   soundOn: false,
   audioCtx: null,
 };
@@ -1412,6 +1443,43 @@ async function saveSubmission(entries) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+// Background incremental auto-save: saves each teacher as soon as their last question is answered.
+// Serialised queue guarantees no overlapping requests and no duplicate rows per teacher.
+function enqueueTeacherSave(teacherKey) {
+  const entry = state.drafts[teacherKey];
+  if (!entry || state.sentKeys.has(teacherKey)) return;
+  state.pendingQueue.set(teacherKey, { ...entry });
+  flushPendingQueue();
+}
+
+function flushPendingQueue() {
+  if (state.flushPromise) return state.flushPromise;
+
+  state.flushPromise = (async () => {
+    let lastResult = { ok: true, mode: isLiveProduction() ? CONFIG.storageMode : "local" };
+    while (state.pendingQueue.size > 0) {
+      const batchPairs = [...state.pendingQueue.entries()];
+      const batchEntries = batchPairs.map(([, entry]) => entry);
+      const res = await saveSubmission(batchEntries);
+      lastResult = res;
+      if (res.ok) {
+        batchPairs.forEach(([key]) => {
+          state.sentKeys.add(key);
+          state.pendingQueue.delete(key);
+        });
+      } else {
+        // Keep unsent items in pendingQueue for automatic retry on the next teacher or at the end
+        break;
+      }
+    }
+    return lastResult;
+  })().finally(() => {
+    state.flushPromise = null;
+  });
+
+  return state.flushPromise;
 }
 
 /* =========================================================================
@@ -1717,10 +1785,44 @@ async function finaliseAndGoOutro() {
     return;
   }
 
+  // Enqueue any rated teacher not yet sent (safety net)
+  entries.forEach(e => {
+    if (e.teacherId && !state.sentKeys.has(e.teacherId) && !state.pendingQueue.has(e.teacherId)) {
+      state.pendingQueue.set(e.teacherId, { ...e });
+    }
+  });
+
+  // If everything already finished saving in the background, we are done instantly!
+  if (state.pendingQueue.size === 0 && !state.flushPromise) {
+    state.saveStatus = {
+      ok: true,
+      mode: isLiveProduction() ? CONFIG.storageMode : "local",
+      message: isLiveProduction()
+        ? `All ${entries.length} ratings already saved anonymously. Thank you!`
+        : `All ${entries.length} ratings saved locally (preview mode, zero tracking)`,
+    };
+    renderSlide();
+    fireConfetti();
+    return;
+  }
+
   state.submitting = true;
   renderSlide();
-  state.saveStatus = await saveSubmission(entries);
+  const res = await flushPendingQueue();
   state.submitting = false;
+  state.saveStatus = res.ok
+    ? {
+        ok: true,
+        mode: res.mode,
+        message: isLiveProduction()
+          ? `All ${entries.length} ratings saved anonymously. Thank you!`
+          : `All ${entries.length} ratings saved locally (preview mode, zero tracking)`,
+      }
+    : {
+        ok: false,
+        mode: "error",
+        message: `${state.pendingQueue.size} rating(s) could not be sent. Check your connection and tap Retry.`,
+      };
   renderSlide();
   if (state.saveStatus.ok) fireConfetti();
 }
@@ -1784,6 +1886,10 @@ function bindSlideEvents(slide) {
       };
       state.drafts[t.key][q.key] = val;
       playPop(620);
+      // Auto-save this teacher's completed response in the background right on their final question
+      if (slide.qIdx === slide.qTotal - 1) {
+        enqueueTeacherSave(t.key);
+      }
       nextSlide();
     };
 
@@ -1834,21 +1940,29 @@ function bindSlideEvents(slide) {
         playPop(540);
         state.submitting = true;
         renderSlide();
-        state.saveStatus = await saveSubmission(state.submittedBatch || []);
+        const res = await flushPendingQueue();
         state.submitting = false;
+        const total = (state.submittedBatch || []).length;
+        state.saveStatus = res.ok
+          ? { ok: true, mode: res.mode, message: `All ${total} ratings saved anonymously. Thank you!` }
+          : { ok: false, mode: "error", message: `${state.pendingQueue.size} rating(s) still unsent. Tap Retry or Download Backup.` };
         renderSlide();
         if (state.saveStatus.ok) fireConfetti();
       };
     }
     if ($("backupBtn")) {
       $("backupBtn").onclick = () => {
-        downloadFile("mst-hds-feedback-backup.json", JSON.stringify(state.submittedBatch || [], null, 2), "application/json");
+        const unsent = state.pendingQueue.size ? [...state.pendingQueue.values()] : (state.submittedBatch || []);
+        downloadFile("mst-hds-feedback-backup.json", JSON.stringify(unsent, null, 2), "application/json");
       };
     }
     if ($("againBtn")) {
       $("againBtn").onclick = () => {
         playPop(500);
         state.drafts = {};
+        state.sentKeys = new Set();
+        state.pendingQueue = new Map();
+        state.flushPromise = null;
         state.submittedBatch = null;
         state.saveStatus = null;
         state.submitting = false;

@@ -53,7 +53,7 @@ function getOrCreateSheet() {
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  lock.waitLock(25000);
   try {
     const body = JSON.parse(e.postData.contents);
     const entries = Array.isArray(body.entries) ? body.entries : [body];

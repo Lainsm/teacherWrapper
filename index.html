@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSt HDS Teacher Wrapped | 2025-2026</title>
+<style>
+  :root {
+    --ink: #1b0d33;
+    --white: #ffffff;
+    --pink: #eb5297;
+    --hot-orange: #f08243;
+    --yellow: #f5de56;
+    --lime: #b7e352;
+    --cyan: #48d2df;
+    --purple: #8458e8;
+    --blue: #447fe8;
+    --coral: #e85678;
+    --mint: #4cd4a3;
+
+    --bg-a: #eb5297;
+    --bg-b: #f08243;
+    --bg-c: #8458e8;
+
+    --font-display: "Cooper Black", "Arial Rounded MT Bold", "Fredoka", ui-rounded, "SF Pro Rounded", "Trebuchet MS", system-ui, sans-serif;
+    --font-body: "Arial Rounded MT Bold", ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; min-height: 100dvh; }
+
+  body {
+    font-family: var(--font-body);
+    font-weight: 800;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 90% at 12% 12%, var(--bg-a) 0%, transparent 58%),
+      radial-gradient(110% 90% at 88% 18%, var(--bg-b) 0%, transparent 58%),
+      radial-gradient(120% 100% at 50% 92%, var(--bg-c) 0%, transparent 68%),
+      linear-gradient(135deg, var(--bg-a), var(--bg-c));
+    transition: background 0.65s ease;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Flowing colourful lava lamp behind blurry liquid glass */
+  .stage-bg {
+    position: fixed;
+    inset: -12vmax;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    filter: blur(50px) saturate(128%) contrast(103%);
+    transform: translateZ(0);
+  }
+  .lava {
+    position: absolute;
+    border-radius: 42% 58% 64% 36% / 48% 38% 62% 52%;
+    opacity: 0.78;
+    mix-blend-mode: screen;
+    transition: background 0.7s ease;
+    will-change: transform, border-radius;
+  }
+  .lava.l1 {
+    width: 48vmax; height: 54vmax;
+    left: 4%; top: 55%;
+    background: radial-gradient(circle at 35% 35%, var(--yellow), var(--bg-a) 62%, transparent 82%);
+    animation: lavaRiseA 14s ease-in-out infinite;
+  }
+  .lava.l2 {
+    width: 52vmax; height: 46vmax;
+    right: -4%; top: 10%;
+    background: radial-gradient(circle at 45% 40%, var(--cyan), var(--bg-b) 62%, transparent 82%);
+    animation: lavaRiseB 17s ease-in-out infinite;
+  }
+  .lava.l3 {
+    width: 56vmax; height: 50vmax;
+    left: 28%; top: 38%;
+    background: radial-gradient(circle at 50% 45%, var(--bg-c), var(--pink) 60%, transparent 82%);
+    animation: lavaDriftC 15s ease-in-out infinite;
+  }
+  .lava.l4 {
+    width: 42vmax; height: 48vmax;
+    left: 58%; top: 62%;
+    background: radial-gradient(circle at 40% 40%, var(--lime), var(--bg-b) 60%, transparent 82%);
+    animation: lavaRiseA 19s ease-in-out infinite reverse;
+    animation-delay: -6s;
+  }
+  .lava.l5 {
+    width: 44vmax; height: 40vmax;
+    left: 12%; top: -8%;
+    background: radial-gradient(circle at 50% 50%, var(--pink), var(--bg-c) 62%, transparent 82%);
+    animation: lavaRiseB 13s ease-in-out infinite reverse;
+    animation-delay: -4s;
+  }
+  .lava.l6 {
+    width: 38vmax; height: 44vmax;
+    left: 42%; top: 68%;
+    background: radial-gradient(circle at 38% 38%, #ffffff, var(--cyan) 42%, transparent 78%);
+    opacity: 0.55;
+    animation: lavaDriftC 11.5s ease-in-out infinite;
+    animation-delay: -8s;
+  }
+
+  @keyframes lavaRiseA {
+    0%   { transform: translate(0, 18vh) scale(0.92, 1.12) rotate(0deg);   border-radius: 42% 58% 64% 36% / 48% 38% 62% 52%; }
+    25%  { transform: translate(12vw, -22vh) scale(1.14, 0.9) rotate(45deg); border-radius: 62% 38% 44% 56% / 36% 62% 38% 64%; }
+    50%  { transform: translate(22vw, -54vh) scale(0.88, 1.18) rotate(110deg); border-radius: 48% 52% 36% 64% / 60% 40% 60% 40%; }
+    75%  { transform: translate(8vw, -16vh) scale(1.12, 0.94) rotate(165deg); border-radius: 36% 64% 58% 42% / 44% 56% 44% 56%; }
+    100% { transform: translate(0, 18vh) scale(0.92, 1.12) rotate(360deg);  border-radius: 42% 58% 64% 36% / 48% 38% 62% 52%; }
+  }
+  @keyframes lavaRiseB {
+    0%   { transform: translate(0, -10vh) scale(1.08, 0.92) rotate(0deg);   border-radius: 56% 44% 40% 60% / 54% 46% 54% 46%; }
+    33%  { transform: translate(-24vw, 28vh) scale(0.88, 1.18) rotate(-70deg); border-radius: 38% 62% 56% 44% / 64% 36% 64% 36%; }
+    66%  { transform: translate(-14vw, 52vh) scale(1.16, 0.86) rotate(-150deg); border-radius: 64% 36% 48% 52% / 42% 58% 42% 58%; }
+    100% { transform: translate(0, -10vh) scale(1.08, 0.92) rotate(-360deg); border-radius: 56% 44% 40% 60% / 54% 46% 54% 46%; }
+  }
+  @keyframes lavaDriftC {
+    0%   { transform: translate(-14vw, 12vh) scale(1, 1) rotate(0deg);       border-radius: 50% 50% 42% 58% / 46% 54% 46% 54%; }
+    30%  { transform: translate(16vw, -28vh) scale(1.18, 0.88) rotate(80deg); border-radius: 34% 66% 62% 38% / 58% 42% 58% 42%; }
+    65%  { transform: translate(-18vw, -36vh) scale(0.86, 1.16) rotate(190deg); border-radius: 62% 38% 36% 64% / 40% 60% 40% 60%; }
+    100% { transform: translate(-14vw, 12vh) scale(1, 1) rotate(360deg);     border-radius: 50% 50% 42% 58% / 46% 54% 46% 54%; }
+  }
+
+  /* Frosted blurry liquid-glass sheet sitting over the moving lava */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(125deg,
+        rgba(255,255,255,0.34) 0%,
+        rgba(255,255,255,0.06) 28%,
+        rgba(255,255,255,0.0) 50%,
+        rgba(255,255,255,0.22) 74%,
+        rgba(255,255,255,0.06) 100%),
+      radial-gradient(circle at 20% 18%, rgba(255,255,255,0.3), transparent 45%),
+      radial-gradient(circle at 82% 80%, rgba(255,255,255,0.22), transparent 48%);
+    backdrop-filter: blur(22px) saturate(122%);
+    -webkit-backdrop-filter: blur(22px) saturate(122%);
+  }
+
+  /* Spotify-Wrapped style 8-module segmented story bar */
+  .story-wrap {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(720px, calc(100% - 28px));
+    z-index: 10;
+  }
+  .story-bar {
+    display: flex;
+    gap: 6px;
+  }
+  .story-seg {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(23, 8, 46, 0.35);
+    border: 2px solid var(--ink);
+    overflow: hidden;
+  }
+  .story-seg i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--lime);
+    border-radius: 999px;
+    transition: width 0.35s cubic-bezier(0.22, 1.3, 0.36, 1);
+  }
+  .story-seg.done i { background: var(--yellow); }
+  .story-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+
+  /* Bottom-right mini controls (sound + POC response viewer) */
+  .top-tools {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+  }
+  .tool-pill {
+    font: inherit;
+    font-size: 0.84rem;
+    letter-spacing: 0.01em;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(180deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.22) 100%);
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.55),
+      0 10px 26px rgba(27,13,51,0.16),
+      0 2px 6px rgba(27,13,51,0.08);
+    cursor: pointer;
+    transition: transform 0.16s, background 0.16s, box-shadow 0.16s;
+  }
+  .tool-pill:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.34) 100%);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255,255,255,0.95),
+      0 14px 30px rgba(27,13,51,0.2),
+      0 3px 8px rgba(27,13,51,0.1);
+  }
+  .tool-pill:active { transform: translateY(1px) scale(0.98); }
+  .tool-pill .badge {
+    display: inline-block;
+    background: var(--pink);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 5px;
+    font-size: 0.78rem;
+  }
+
+  /* Main stage: dead-centre horizontally and vertically */
+  main {
+    position: relative;
+    z-index: 3;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 82px 20px 82px;
+  }
+
+  #mount {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .slide {
+    width: min(880px, 100%);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: popIn 0.46s cubic-bezier(0.2, 1.55, 0.35, 1) both;
+  }
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.76) rotate(-2.5deg) translateY(24px); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+  }
+
+  /* Apple Liquid Glass pop-up pills (borderless) */
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.2) 100%);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    color: var(--ink);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-size: 0.94rem;
+    letter-spacing: 0.01em;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.55),
+      0 12px 30px rgba(27,13,51,0.15),
+      0 2px 6px rgba(27,13,51,0.07);
+    margin: 0 auto 18px;
+  }
+
+  .role-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.55),
+      0 10px 26px rgba(27,13,51,0.14),
+      0 2px 6px rgba(27,13,51,0.07);
+    margin: 0 auto 14px;
+    color: var(--ink);
+  }
+  .role-pill.lead    { background: linear-gradient(180deg, rgba(212,245,120,0.62) 0%, rgba(183,227,82,0.3) 100%); }
+  .role-pill.guest   { background: linear-gradient(180deg, rgba(135,235,245,0.6) 0%, rgba(72,210,223,0.28) 100%); }
+  .role-pill.special {
+    background: linear-gradient(135deg, rgba(255,240,145,0.68), rgba(240,180,225,0.48), rgba(140,235,245,0.58));
+    font-size: 0.94rem;
+    padding: 9px 22px;
+  }
+
+  .special-note {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 251, 224, 0.88);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 4px solid var(--ink);
+    border-radius: 28px;
+    padding: 16px 22px;
+    box-shadow: 0 7px 0 var(--ink);
+    font-size: clamp(1rem, 2.6vw, 1.18rem);
+    line-height: 1.42;
+    text-align: center;
+    margin: 4px auto 18px;
+  }
+  .special-note em {
+    font-style: normal;
+    background: var(--yellow);
+    padding: 1px 6px;
+    border-radius: 8px;
+  }
+
+  .text-area {
+    font-family: var(--font-body);
+    font-weight: 700;
+    width: 100%;
+    max-width: 560px;
+    min-height: 135px;
+    padding: 18px 22px;
+    font-size: clamp(1.05rem, 2.8vw, 1.2rem);
+    line-height: 1.45;
+    border: 5px solid var(--ink);
+    border-radius: 30px;
+    box-shadow: 0 9px 0 var(--ink);
+    background: var(--white);
+    color: var(--ink);
+    resize: vertical;
+  }
+  .text-area:focus, .text-area:focus-visible { outline: none; }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+  }
+
+  .mega-title {
+    width: 100%;
+    text-align: center;
+    font-size: clamp(3rem, 11.5vw, 6.2rem);
+    color: var(--white);
+    -webkit-text-stroke: 4px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0 8px 0 var(--ink);
+    margin: 4px auto 20px;
+  }
+  .mega-title .pop-word {
+    display: inline-block;
+    color: var(--yellow);
+  }
+
+  /* Massive funky 3D groovy hero title for Teacher Wrapped */
+  .hero-title {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(3.4rem, 12.8vw, 8.2rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin: 10px auto 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .hero-line {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .hero-char {
+    display: inline-block;
+    color: var(--white);
+    -webkit-text-stroke: clamp(3px, 0.55vw, 6px) var(--ink);
+    paint-order: stroke fill;
+    text-shadow:
+      0 4px 0 var(--ink),
+      0 9px 0 var(--cyan),
+      0 13px 0 var(--ink),
+      0 22px 32px rgba(27, 13, 51, 0.34);
+    animation: groovyBob 2.6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.09s);
+  }
+  .hero-line.pop .hero-char {
+    color: #ff6b9d;
+    text-shadow:
+      0 4px 0 var(--ink),
+      0 9px 0 #7b42f6,
+      0 13px 0 var(--ink),
+      0 22px 34px rgba(27, 13, 51, 0.36);
+  }
+  .hero-line.pop .hero-char:nth-child(1) { color: #ff6b9d; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #7b42f6, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
+  .hero-line.pop .hero-char:nth-child(2) { color: #ff9f43; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #eb4d88, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
+  .hero-line.pop .hero-char:nth-child(3) { color: #ffe156; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #ff6f3c, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
+  .hero-line.pop .hero-char:nth-child(4) { color: #7bed9f; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #20bf6b, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
+  .hero-line.pop .hero-char:nth-child(5) { color: #54e3f0; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #3867d6, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
+  .hero-line.pop .hero-char:nth-child(6) { color: #70a1ff; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #8854d0, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
+  .hero-line.pop .hero-char:nth-child(7) { color: #c77dff; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #eb4d88, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
+  .hero-line.pop .hero-char:nth-child(8) { color: #ff5e9c; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #ffd166, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
+  @keyframes groovyBob {
+    0%, 100% { transform: translateY(0) scale(1, 1) rotate(-2deg); }
+    50%      { transform: translateY(-10px) scale(1.04, 0.97) rotate(2.5deg); }
+  }
+
+  .module-callout {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255,255,255,0.74);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 5px solid var(--ink);
+    border-radius: 38px;
+    padding: 26px 28px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.92), 0 10px 0 var(--ink);
+    text-align: center;
+    margin: 6px auto 18px;
+  }
+  .module-callout .memory {
+    font-size: clamp(1.18rem, 3.2vw, 1.52rem);
+    line-height: 1.38;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .module-callout .highlight {
+    display: inline-block;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    padding: 2px 10px;
+  }
+  .module-callout .date-hl {
+    display: inline-block;
+    background: var(--cyan);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    padding: 2px 10px;
+  }
+  .module-callout .hook {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 4.5vw, 2.1rem);
+    text-transform: uppercase;
+    color: var(--pink);
+    -webkit-text-stroke: 1.5px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0 3px 0 var(--ink);
+    line-height: 1.05;
+  }
+
+  .teacher-name {
+    display: inline-block;
+    max-width: 100%;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 8vw, 4.1rem);
+    color: var(--ink);
+    background: var(--yellow);
+    border: 5px solid var(--ink);
+    border-radius: 36px;
+    padding: 14px 30px;
+    box-shadow: 0 10px 0 var(--ink);
+    margin: 6px auto 14px;
+    line-height: 1.04;
+    word-break: break-word;
+  }
+
+  /* Bubbly pop-art teacher portrait sticker */
+  .avatar-wrap {
+    position: relative;
+    width: clamp(136px, 34vw, 172px);
+    height: clamp(136px, 34vw, 172px);
+    margin: 4px auto 14px;
+    transition: transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1);
+  }
+  .avatar-wrap:hover { transform: scale(1.05); }
+  .avatar-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 6px solid var(--ink);
+    outline: 5px solid var(--white);
+    box-shadow: 10px 10px 0 var(--ink);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--cyan), var(--pink));
+    display: grid;
+    place-items: center;
+  }
+  .avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+  .avatar-fallback {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 9vw, 3.8rem);
+    color: var(--white);
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 var(--ink);
+    letter-spacing: 0.02em;
+    user-select: none;
+  }
+  .avatar-badge {
+    position: absolute;
+    bottom: -4px;
+    right: -6px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 4px solid var(--ink);
+    background: var(--lime);
+    box-shadow: 4px 4px 0 var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    transform: rotate(10deg);
+  }
+  .avatar-badge.guest   { background: var(--cyan); }
+  .avatar-badge.special { background: var(--yellow); }
+
+  /* Mini avatar inside question header pill */
+  .mini-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2.5px solid var(--white);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--pink), var(--cyan));
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    color: var(--white);
+  }
+  .mini-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+
+  .q-title {
+    width: 100%;
+    text-align: center;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    color: var(--white);
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 5px 6px 0 var(--ink);
+    margin: 0 auto 24px;
+  }
+
+  .subcopy {
+    font-size: clamp(1.05rem, 2.6vw, 1.26rem);
+    line-height: 1.45;
+    color: var(--ink);
+    background: rgba(255,255,255,0.74);
+    backdrop-filter: blur(20px) saturate(185%);
+    -webkit-backdrop-filter: blur(20px) saturate(185%);
+    border: 4px solid var(--ink);
+    border-radius: 28px;
+    padding: 15px 24px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.92), 6px 6px 0 var(--ink);
+    display: inline-block;
+    max-width: 560px;
+    margin: 6px auto 18px;
+  }
+
+  /* Glossy bubbly tactile buttons */
+  .btn, .choice-btn {
+    position: relative;
+    font-family: var(--font-display);
+    font-weight: 900;
+    cursor: pointer;
+    color: var(--ink);
+    background: var(--white);
+    border: 4px solid var(--ink);
+    border-radius: 999px;
+    padding: 15px 28px;
+    font-size: clamp(1.05rem, 2.9vw, 1.3rem);
+    box-shadow: 0 8px 0 var(--ink);
+    transition: transform 0.14s cubic-bezier(0.2, 1.8, 0.4, 1), box-shadow 0.14s, background 0.14s;
+    overflow: hidden;
+  }
+  .btn::before, .choice-btn::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 14%;
+    right: 14%;
+    height: 30%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0));
+    pointer-events: none;
+  }
+  .btn:hover, .choice-btn:hover {
+    transform: translateY(-4px) scale(1.03) rotate(-1deg);
+    box-shadow: 0 12px 0 var(--ink);
+  }
+  .btn:active, .choice-btn:active {
+    transform: translateY(5px) scale(0.98);
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  button:focus, input:focus, textarea:focus,
+  .btn:focus-visible, .choice-btn:focus-visible, .tool-pill:focus-visible, .chip:focus-visible, input:focus-visible {
+    outline: none;
+  }
+
+  .btn-primary {
+    background: var(--yellow);
+    font-size: clamp(1.25rem, 3.8vw, 1.65rem);
+    padding: 18px 42px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .btn-primary:hover { background: var(--lime); }
+
+  .btn-ghost {
+    background: rgba(255,255,255,0.88);
+    font-size: 0.98rem;
+    padding: 12px 22px;
+    box-shadow: 0 5px 0 var(--ink);
+  }
+
+  /* Emoji bubble rating */
+  .emoji-row {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .emoji-btn {
+    width: clamp(70px, 16vw, 94px);
+    height: clamp(70px, 16vw, 94px);
+    padding: 0;
+    border-radius: 50%;
+    font-size: clamp(2.1rem, 6vw, 2.9rem);
+    display: grid;
+    place-items: center;
+  }
+  .emoji-btn.selected {
+    background: var(--lime);
+    transform: scale(1.12) rotate(-4deg);
+  }
+  .scale-ends {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 520px;
+    margin: 16px auto 0;
+    font-size: 0.94rem;
+    letter-spacing: 0.01em;
+  }
+  .scale-ends span {
+    background: linear-gradient(180deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.2) 100%);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 8px 20px rgba(27,13,51,0.14);
+    color: var(--ink);
+    padding: 7px 16px;
+    border-radius: 999px;
+  }
+
+  /* Multi-choice sticker pills */
+  .choice-grid {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .choice-btn.selected {
+    background: var(--lime);
+    transform: translateY(-2px) rotate(-2deg) scale(1.05);
+  }
+  .choice-btn:nth-child(even):hover { transform: translateY(-4px) scale(1.04) rotate(1.5deg); }
+
+  /* Bubbly text input + quick chips */
+  .text-input {
+    font-family: var(--font-display);
+    font-weight: 900;
+    width: 100%;
+    max-width: 480px;
+    padding: 18px 26px;
+    font-size: clamp(1.3rem, 4.3vw, 1.75rem);
+    text-align: center;
+    border: 5px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 0 9px 0 var(--ink);
+    background: var(--white);
+    color: var(--ink);
+  }
+  .quick-chips {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px auto 0;
+    max-width: 540px;
+  }
+  .chip {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 0.94rem;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.22) 100%);
+    backdrop-filter: blur(24px) saturate(185%);
+    -webkit-backdrop-filter: blur(24px) saturate(185%);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 8px 20px rgba(27,13,51,0.14);
+    cursor: pointer;
+    transition: transform 0.14s, background 0.14s;
+  }
+  .chip:hover {
+    background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.44) 100%);
+    transform: translateY(-2px);
+  }
+
+  /* Big Yes / No Verdict Cards */
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .verdict-card {
+    border-radius: 36px;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(1.65rem, 5vw, 2.25rem);
+    text-transform: uppercase;
+  }
+  .verdict-card .big-emoji { font-size: clamp(2.6rem, 8vw, 3.8rem); line-height: 1; }
+  .verdict-card small {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    text-transform: none;
+    opacity: 0.9;
+  }
+  .verdict-yes { background: var(--lime); }
+  .verdict-no  { background: var(--coral); color: var(--white); text-shadow: 2px 2px 0 var(--ink); }
+  .verdict-no small { color: var(--white); }
+
+  /* Random Fact Break Card */
+  .fact-card {
+    position: relative;
+    background: rgba(255,255,255,0.76);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 5px solid var(--ink);
+    border-radius: 44px;
+    padding: 34px 28px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.95), 0 10px 0 var(--ink);
+    text-align: center;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .fact-badge {
+    display: inline-block;
+    background: linear-gradient(180deg, rgba(240,120,175,0.45) 0%, rgba(235,82,151,0.22) 100%);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    color: var(--ink);
+    border: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 8px 20px rgba(27,13,51,0.12);
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+  .fact-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 4.4vw, 2.05rem);
+    line-height: 1.24;
+    color: var(--ink);
+  }
+
+  /* Final Wrapped Summary Card */
+  .wrap-card {
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 5px solid var(--ink);
+    border-radius: 40px;
+    padding: 24px 24px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.95), 0 10px 0 var(--ink);
+    width: 100%;
+    max-width: 540px;
+    margin: 12px auto 18px;
+    text-align: left;
+  }
+  .wrap-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px dashed var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .wrap-card-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    text-transform: uppercase;
+  }
+  .stamp {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 3px solid var(--ink);
+    background: var(--lime);
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    transform: rotate(3deg);
+    white-space: nowrap;
+  }
+
+  .wrap-rows { display: grid; gap: 10px; }
+  .wrap-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #f6f0ff;
+    border: 3px solid var(--ink);
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 0.98rem;
+  }
+  .wrap-row span:first-child { opacity: 0.72; font-size: 0.86rem; text-transform: uppercase; }
+  .wrap-row strong { font-family: var(--font-display); font-size: 1.08rem; text-align: right; }
+
+  .status-pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(180deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.22) 100%);
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    font-size: 0.92rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.55),
+      0 10px 24px rgba(27,13,51,0.15);
+  }
+
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  /* Organiser POC Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(23, 8, 46, 0.65);
+    display: none;
+    place-items: center;
+    padding: 20px;
+  }
+  .drawer-backdrop.open { display: grid; }
+  .drawer {
+    width: min(680px, 100%);
+    max-height: 82dvh;
+    overflow-y: auto;
+    background: var(--white);
+    border: 5px solid var(--ink);
+    border-radius: 34px;
+    padding: 24px;
+    box-shadow: 12px 12px 0 var(--ink);
+  }
+  .drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .drawer-head h3 { font-family: var(--font-display); font-size: 1.4rem; text-transform: uppercase; }
+  .drawer-meta { font-size: 0.9rem; opacity: 0.8; margin-bottom: 14px; line-height: 1.4; }
+  .resp-list { display: grid; gap: 10px; margin-bottom: 16px; }
+  .resp-item {
+    background: #fff8dc;
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .drawer-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  #confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  @media (max-width: 520px) {
+    .verdict-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lava, .slide, .hero-char { animation: none !important; }
+    .btn, .choice-btn { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage-bg" id="stageBg" aria-hidden="true">
+    <div class="lava l1"></div>
+    <div class="lava l2"></div>
+    <div class="lava l3"></div>
+    <div class="lava l4"></div>
+    <div class="lava l5"></div>
+    <div class="lava l6"></div>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <nav class="story-wrap" aria-label="Module Progress">
+    <div class="story-bar" id="storyBar"></div>
+    <div class="story-meta">
+      <span id="metaLeft">MSt Healthcare Data Science</span>
+      <span id="metaRight">Modules 1–8</span>
+    </div>
+  </nav>
+
+  <main>
+    <div id="mount" aria-live="polite"></div>
+  </main>
+
+  <div class="top-tools">
+    <button class="tool-pill" id="soundBtn" type="button" aria-pressed="false">🔇 Pop SFX: Off</button>
+    <button class="tool-pill" id="vaultBtn" type="button">📦 Responses <span class="badge" id="respCount">0</span></button>
+  </div>
+
+  <!-- Organiser Drawer: inspect and export stored responses -->
+  <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3 id="drawerTitle">Stored Responses</h3>
+        <button class="tool-pill" id="closeDrawer" type="button">✕ Close</button>
+      </div>
+      <p class="drawer-meta" id="storageModeNote"></p>
+      <div class="resp-list" id="respList"></div>
+      <div class="drawer-actions">
+        <button class="tool-pill" id="dlCsvBtn" type="button">⬇ Download CSV</button>
+        <button class="tool-pill" id="dlJsonBtn" type="button">⬇ Download JSON</button>
+        <button class="tool-pill" id="clearLocalBtn" type="button">🗑 Clear Local Data</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================================================================
+   MSt HEALTHCARE DATA SCIENCE: TEACHER WRAPPED (MODULES 1 to 8)
+   Module 9 (Dissertation) excluded per request.
+   Zero login. Zero cookies. Zero analytics. Zero external network requests.
+   ========================================================================= */
+const CONFIG = {
+  // Storage mode:
+  //   "local"       -> Stores in this browser's localStorage (instant POC mode)
+  //   "apps-script" -> POSTs anonymous JSON to your Google Apps Script web app
+  //   "webhook"     -> POSTs anonymous JSON to Cloudflare Worker / Formspree / custom endpoint
+  storageMode: "apps-script",
+  endpointUrl: "https://script.google.com/macros/s/AKfycbxsa4zPm1uHvliGuJLAvPASE2dz7pIW2KYvLtEQ9Lv-iavMEfOIOgSsXp4Fda1El2txGQ/exec",
+
+  // Each teacher appears ONCE across Modules 1–8 (Module 9 excluded).
+  // Multi-module teachers are placed at their Module Lead module (or earliest module if guest-only).
+  modules: [
+    {
+      number: 1,
+      name: "Data-Driven Decision Making",
+      memoryVerb: "making Data-Driven Decisions",
+      dates: "13–17 October 2025",
+      emoji: "🧭",
+      leads: ["Fatemeh Torabi"],
+      guests: ["Emma English", "Raj Jena", "Thomas O’Connor"],
+    },
+    {
+      number: 2,
+      name: "Principles of Health Data Science",
+      memoryVerb: "learning Principles of Health Data Science",
+      dates: "1–5 December 2025",
+      emoji: "🧬",
+      leads: ["Rachel Sippy"],
+      guests: ["Aisha Sobey", "Diana Voicu", "Luka Kovacevic"],
+    },
+    {
+      number: 3,
+      name: "Health Data Science II",
+      memoryVerb: "tackling Health Data Science II",
+      dates: "19–23 January 2026",
+      emoji: "⚡",
+      leads: ["Raquel Manzano Garcia"],
+      guests: ["Allan Lui", "Luis Tobalina", "Wendy Greenwood", "Lucia Estelles", "Rehan Zuberi", "Monica Della Rosa"],
+    },
+    {
+      number: 4,
+      name: "Data Visualisation",
+      memoryVerb: "plotting our hearts out in Data Visualisation",
+      dates: "9–13 March 2026",
+      emoji: "🎨",
+      leads: [],
+      alreadyRatedLead: "Raquel Manzano Garcia (rated in M3)",
+      guests: ["Rita Giordano", "Lajos Kalmar", "Andy Yates", "Will Prew", "Louisse Paola Mirabueno"],
+    },
+    {
+      number: 5,
+      name: "Machine Learning",
+      memoryVerb: "training models in Machine Learning",
+      dates: "13–17 April 2026",
+      emoji: "🤖",
+      leads: ["Zainab Tatis", "Silas Ruhrberg Estevez"],
+      guests: ["Gehad Youssef", "Fiona Heenrik", "Marc Boubnovski Martell"],
+    },
+    {
+      number: 6,
+      name: "Databases",
+      memoryVerb: "querying Databases",
+      dates: "8–12 June 2026",
+      emoji: "🗄️",
+      leads: ["Shaadi Shidfar"],
+      guests: ["Thomas Bolton", "Ari Ercole"],
+    },
+    {
+      number: 7,
+      name: "Data Analysis and Inference",
+      memoryVerb: "crunching Data Analysis and Inference",
+      dates: "12–16 October 2026",
+      emoji: "📈",
+      leads: ["Nazmul Sarwar"],
+      guests: ["Annalan Navaratnam", "Xiameng Zhang", "Char Leung", "Jia Yi Lee", "Vicki Hodgson", "Mark Avery"],
+    },
+    {
+      number: 8,
+      name: "Advanced Statistical Methods",
+      memoryVerb: "surviving Advanced Statistical Methods",
+      dates: "7–11 December 2026",
+      emoji: "🧮",
+      leads: ["Spencer Keene"],
+      guests: ["Simon White", "Victor Applebaum", "Lisa Pennells", "Laura Lim Huey Mien", "Yanning Wu"],
+    },
+  ],
+
+  // Notes for teachers who contributed across multiple modules (so students rate them once overall)
+  multiModuleNotes: {
+    "fatemeh-torabi": "Also guest speaker in M4 & M6 · Course Director",
+    "raquel-manzano-garcia": "Also Module Lead in M4 & guest in M1",
+    "raj-jena": "Also guest speaker in M5",
+    "spencer-keene": "Also guest speaker in M2",
+    "rehan-zuberi": "Also guest speaker in M4",
+  },
+
+  // Special extra question shown ONLY for Fatemeh Torabi
+  fatemehSpecialQuestion: {
+    key: "roleComments",
+    label: "3 Roles Feedback",
+    type: "textarea",
+    prompt: "Critical Friends Corner 💛",
+    note: "Feel free to also comment on the 3 roles I played: module lead, teaching, and course directorship. You guys are my critical friends!",
+    placeholder: "Share honest, constructive thoughts on Module Lead, Teaching, and/or Course Directorship…",
+    starters: ["Module lead: ", "Teaching: ", "Course directorship: "],
+    optional: true,
+  },
+
+  questions: [
+    {
+      key: "clarity",
+      label: "Lesson Clarity",
+      type: "scale",
+      prompt: "How clear were their explanations?",
+      low: "Total fog 🌫️",
+      high: "Crystal clear 💎",
+      emojis: ["😵‍💫", "😕", "😌", "🤩", "🧠"],
+    },
+    {
+      key: "energy",
+      label: "Class Vibe",
+      type: "choice",
+      prompt: "Pick their main teaching energy!",
+      options: [
+        "🔥 Pure Hype",
+        "🧠 Big Brain",
+        "✨ Super Supportive",
+        "🎢 Chaotic Good",
+        "😎 Chill & Smooth",
+        "😴 Nap Inducing",
+      ],
+    },
+    {
+      key: "oneWord",
+      label: "One-Word Drop",
+      type: "text",
+      prompt: "Drop one word (or quick tag) for them!",
+      placeholder: "e.g. iconic, sharp, tough…",
+      chips: ["Iconic ✨", "Patient 💛", "Inspiring 🚀", "Fast-paced ⚡", "Funny 😂", "Strict 📏"],
+      optional: true,
+    },
+    {
+      key: "seeAgain",
+      label: "See Again?",
+      type: "yesno",
+      prompt: "Would you want them as your teacher again?",
+    },
+  ],
+
+  // 46 healthcare and healthcare data science facts (zero repeats across all 41 teachers)
+  facts: [
+    "Florence Nightingale was the first female fellow of the Royal Statistical Society and invented the polar area chart to save soldiers' lives. 📊",
+    "In 1854, John Snow mapped Soho's cholera deaths by hand and traced the outbreak to a single Broad Street water pump. 🗺️",
+    "ICD-10 includes real diagnostic codes for 'walked into lamppost' (W22.02) and 'bitten by a macaw' (W61.11). 🦜",
+    "Simpson's paradox famously appeared in kidney stone clinical data: treatment A beat B on both small and large stones, yet B looked better overall. 📉",
+    "The first modern randomised controlled trial was run by the UK Medical Research Council in 1948 to test streptomycin for tuberculosis. 🧪",
+    "Pigeons can be trained to distinguish benign from malignant breast cancer histology slides with around 85% accuracy. 🕊️🔬",
+    "Roughly 30% of the world's stored data volume is generated by the healthcare industry, growing faster than finance or manufacturing. 💾",
+    "The Human Genome Project took 13 years and around $3 billion; today a whole human genome can be sequenced in hours for under £500. 🧬",
+    "UK Biobank holds longitudinal health, imaging, and genetic data from 500,000 UK volunteers, powering thousands of studies worldwide. 🏥",
+    "The stethoscope was invented in 1816 when René Laennec rolled up a sheet of paper into a tube to listen to a patient's heart. 🩺",
+    "Ignaz Semmelweis used ward mortality charts in 1847 to prove handwashing cut childbirth deaths dramatically, years before germ theory existed. 🧼",
+    "Janet Lane-Claypon published the first modern case-control study in 1926, analysing breast cancer risk factors for the UK Ministry of Health. 📑",
+    "The Framingham Heart Study has followed three generations since 1948 and originally coined the phrase 'risk factor'. ❤️",
+    "Early ECG machines in the 1900s required patients to dip their hands and one foot into buckets of salt water as electrodes. ⚡",
+    "NHS England handles over a million patient interactions every 36 hours, creating one of the richest longitudinal health datasets on Earth. 🇬🇧",
+    "AlphaFold predicted the 3D structures of over 200 million proteins, solving a 50-year grand challenge in structural biology. 🤖",
+    "In 1950, Richard Doll and Austin Bradford Hill analysed hospital records in London and provided landmark epidemiological proof linking smoking to lung cancer. 🚬📊",
+    "An estimated 80% of clinical information in electronic health records sits in unstructured free-text notes rather than tidy tables. 📝",
+    "The very first X-ray photograph ever taken in 1895 was of Wilhelm Röntgen's wife Anna's hand, complete with her wedding ring. 🩻",
+    "Penicillin was discovered by accident in London in 1928 when Alexander Fleming returned from holiday to find mould killing bacteria on a Petri dish. 🧫",
+    "Your heart beats roughly 100,000 times every single day, pumping around 7,000 litres of blood around your body. 💓",
+    "A single red blood cell completes a full circuit through the human circulatory system in roughly 60 seconds. 🩸",
+    "Smallpox remains the only human infectious disease ever completely eradicated, thanks to global surveillance data and ring vaccination. 🌍",
+    "Your brain accounts for just 2% of your body weight yet consumes roughly 20% of your oxygen and energy. 🧠",
+    "In clinical machine learning, 'label leakage' once caused a model to predict pneumonia mainly by detecting which hospital portable X-ray scanner was used. 🕵️",
+    "The term 'biostatistics' and early survival curves grew heavily out of analysing life tables and cancer follow-up data in the mid-20th century. 📈",
+    "Kaplan and Meier originally submitted two separate manuscripts to JASA in 1958; the editor asked them to merge them into one iconic paper. 📘",
+    "The World Health Organization maintains over 14,000 distinct disease and injury categories in ICD-11 for global health reporting. 🌐",
+    "A single high-resolution digital pathology whole-slide image can contain over a billion pixels, dwarfing standard smartphone photos. 🔬",
+    "Clinical decision trees are popular in medicine partly because clinicians can trace every branch and audit why a risk score was triggered. 🌳",
+    "Every time you donate blood, your body replaces the lost plasma volume within about 24 to 48 hours. 🩸",
+    "The human gut microbiome contains roughly as many bacterial cells as there are human cells in the entire body. 🦠",
+    "James Lind ran one of history's earliest controlled trials aboard HMS Salisbury in 1747, discovering citrus fruit cured scurvy in six days. 🍋",
+    "Survival analysis uses 'censoring' so patients who are still healthy when a study ends still contribute vital statistical information. ⏳",
+    "Pulse oximeters measure blood oxygen using two wavelengths of light, and health data audits helped uncover accuracy bias across darker skin tones. 💡",
+    "The QRISK cardiovascular risk algorithm used across UK GP surgeries was trained on millions of anonymised primary care records. 🩺📊",
+    "Missing data in electronic health records is rarely 'missing at random': ordering a lab test in itself tells a model a clinician suspected something. 🔍",
+    "The Apgar score, still used worldwide to assess newborn health at 1 and 5 minutes, was invented by anaesthesiologist Virginia Apgar in 1952. 👶",
+    "John Graunt published the first life table in London in 1662 using weekly parish Bills of Mortality, founding modern demography. 📜",
+    "Modern wearable smartwatches collect tens of thousands of heart-rate samples per week, turning everyday wrists into continuous clinical sensors. ⌚",
+    "The word 'vaccine' comes from the Latin 'vacca' (cow), honouring Edward Jenner's 1796 cowpox smallpox experiments in Gloucestershire. 🐄💉",
+    "Trusted Research Environments (TREs) let researchers analyse sensitive NHS data safely without the patient records ever leaving secure servers. 🔒",
+    "A single 3D MRI scan of the brain is actually a stack of hundreds of 2D cross-sectional slices reconstructed mathematically via Fourier transforms. 🧲",
+    "In 1922, insulin went from its first human injection in Toronto to saving thousands of lives worldwide within just two years. 💉",
+    "The human genome contains roughly 3 billion base pairs, which would fill about 200 telephone directories if printed out in full. 📖",
+    "Health economists use QALYs (Quality-Adjusted Life Years) to compare whether a new treatment adds both length and quality of life. ⚖️",
+  ],
+};
+
+// Vibrant (slightly softened) liquid-glass palettes with academic & health-data-science side emojis
+const PALETTES = [
+  { a: "#e85499", b: "#ee8246", c: "#8458e8", st: ["🎓", "🧬", "📚", "📊"] },
+  { a: "#8458e8", b: "#47cedb", c: "#e65b9c", st: ["🔬", "🩺", "🧠", "📈"] },
+  { a: "#4680e6", b: "#b0dc58", c: "#e65d9c", st: ["💻", "🧪", "📐", "🏛️"] },
+  { a: "#ed8044", b: "#e65c99", c: "#f2db5c", st: ["📖", "🧮", "📊", "📝"] },
+  { a: "#47c7de", b: "#875ce6", c: "#54d4a6", st: ["🧬", "📉", "🎓", "💡"] },
+  { a: "#e35678", b: "#f0d75e", c: "#8458e8", st: ["🔍", "📚", "🩺", "🧠"] },
+  { a: "#3e2273", b: "#e35496", c: "#4ac9d9", st: ["🧪", "📐", "🔬", "📖"] },
+  { a: "#8458e8", b: "#e65a9a", c: "#b5de59", st: ["🎓", "🏆", "📚", "🧬"] },
+];
+
+const LOCAL_KEY = "mst_hds_teacher_wrapped_responses_v2";
+
+/* =========================================================================
+   SLIDE BUILDER (Grouped by Module 1–8)
+   ========================================================================= */
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function expandModules() {
+  return CONFIG.modules.map(m => {
+    const makeTeacher = (name, role) => {
+      const s = slug(name);
+      const isFatemeh = s === "fatemeh-torabi";
+      return {
+        key: s, // unique per teacher (each teacher appears once)
+        slug: s,
+        name,
+        role: isFatemeh ? "Course Director · Module Lead · Teacher" : role,
+        isLead: role === "Module Lead",
+        isSpecial: isFatemeh,
+        alsoNote: CONFIG.multiModuleNotes[s] || "",
+        moduleNumber: m.number,
+        moduleName: m.name,
+        dates: m.dates,
+      };
+    };
+    const teachers = [
+      ...m.leads.map(name => makeTeacher(name, "Module Lead")),
+      ...m.guests.map(name => makeTeacher(name, "Guest Speaker")),
+    ];
+    return { ...m, teachers };
+  });
+}
+
+function questionsForTeacher(teacher) {
+  if (!teacher.isSpecial) return CONFIG.questions;
+  // Insert Fatemeh's special 3-role critical-friends comment question right before the Yes/No verdict
+  const base = CONFIG.questions;
+  return [...base.slice(0, -1), CONFIG.fatemehSpecialQuestion, base[base.length - 1]];
+}
+
+function initialsOf(name) {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "?";
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+}
+
+function avatarHtml(teacher, mini = false) {
+  const init = esc(initialsOf(teacher.name));
+  const src = `avatars/${encodeURIComponent(teacher.slug)}.jpg`;
+  if (mini) {
+    return `<span class="mini-avatar"><img src="${src}" alt="" onerror="const p=this.parentNode;this.remove();if(p)p.textContent='${init}'"></span>`;
+  }
+  const badgeCls = teacher.isSpecial ? "special" : teacher.isLead ? "lead" : "guest";
+  const badgeIcon = teacher.isSpecial ? "👑" : teacher.isLead ? "⭐" : "🎤";
+  return `
+    <div class="avatar-wrap">
+      <div class="avatar-frame">
+        <img src="${src}" alt="${esc(teacher.name)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar-fallback',textContent:'${init}'}))">
+      </div>
+      <div class="avatar-badge ${badgeCls}" title="${esc(teacher.role)}">${badgeIcon}</div>
+    </div>
+  `;
+}
+
+const MODULES = expandModules();
+const TOTAL_TEACHERS = MODULES.reduce((sum, m) => sum + m.teachers.length, 0);
+
+const state = {
+  slides: [],
+  idx: 0,
+  drafts: {}, // keyed by teacher.key
+  submittedBatch: null,
+  saveStatus: null,
+  soundOn: false,
+  audioCtx: null,
+};
+
+function buildSlides() {
+  const facts = [...CONFIG.facts].sort(() => Math.random() - 0.5);
+  let factCursor = 0;
+  const slides = [{ kind: "intro", modIdx: -1 }];
+
+  MODULES.forEach((mod, modIdx) => {
+    slides.push({ kind: "module", modIdx });
+    mod.teachers.forEach((teacher, tIdx) => {
+      slides.push({ kind: "teacher", modIdx, tIdx, teacher });
+      const tQuestions = questionsForTeacher(teacher);
+      tQuestions.forEach((q, qIdx) => {
+        slides.push({ kind: "question", modIdx, tIdx, qIdx, qTotal: tQuestions.length, question: q, teacher });
+      });
+      // Punctuate after each teacher with a random fact
+      const isLastTeacherOfModule = tIdx === mod.teachers.length - 1;
+      const isVeryLastTeacher = modIdx === MODULES.length - 1 && isLastTeacherOfModule;
+      slides.push({
+        kind: "fact",
+        modIdx,
+        tIdx,
+        teacher,
+        fact: facts[factCursor++ % facts.length],
+        isLastTeacherOfModule,
+        isVeryLastTeacher,
+        nextModuleNumber: !isVeryLastTeacher && isLastTeacherOfModule ? MODULES[modIdx + 1].number : null,
+      });
+    });
+  });
+
+  slides.push({ kind: "outro", modIdx: MODULES.length });
+  return slides;
+}
+
+/* =========================================================================
+   OPT-IN SYNTHESIZED POP SFX (Zero external audio files)
+   ========================================================================= */
+function playPop(freq = 520) {
+  if (!state.soundOn) return;
+  try {
+    state.audioCtx = state.audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = state.audioCtx;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.85, ctx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.14, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.12);
+  } catch { /* ignore */ }
+}
+
+/* =========================================================================
+   STORAGE LAYER (Zero login, zero cookies, zero tracking)
+   ========================================================================= */
+const isLiveProduction = () => Boolean(CONFIG.endpointUrl && CONFIG.storageMode !== "local");
+
+function readLocalResponses() {
+  try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); }
+  catch { return []; }
+}
+
+function writeLocalResponses(rows) {
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(rows));
+  updateVaultBadge();
+}
+
+async function saveSubmission(entries) {
+  const submittedAt = new Date().toISOString();
+  const cleanEntries = entries.map(e => ({
+    submittedAt,
+    moduleNumber: e.moduleNumber,
+    moduleName: e.moduleName,
+    role: e.role,
+    teacherId: e.teacherId,
+    teacherName: e.teacherName,
+    clarity: e.clarity || "",
+    energy: e.energy || "",
+    oneWord: e.oneWord || "",
+    roleComments: e.roleComments || "",
+    seeAgain: e.seeAgain || "",
+  }));
+
+  if (!isLiveProduction()) {
+    const existing = readLocalResponses();
+    writeLocalResponses([...existing, ...cleanEntries]);
+    return { ok: true, mode: "local", message: `Saved ${cleanEntries.length} ratings locally (local preview mode, zero tracking)` };
+  }
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
+  try {
+    if (CONFIG.storageMode === "apps-script") {
+      await fetch(CONFIG.endpointUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ entries: cleanEntries }),
+        signal: ctrl.signal,
+      });
+      return { ok: true, mode: "apps-script", message: `Submitted ${cleanEntries.length} ratings anonymously. Thank you!` };
+    }
+
+    const res = await fetch(CONFIG.endpointUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ entries: cleanEntries }),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return { ok: true, mode: "webhook", message: `Submitted ${cleanEntries.length} ratings anonymously. Thank you!` };
+  } catch {
+    return { ok: false, mode: "error", message: "Could not reach the server. Please check your connection and tap Retry." };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* =========================================================================
+   RENDER ENGINE
+   ========================================================================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => (
+  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+));
+
+function setPalette(idx) {
+  const p = PALETTES[idx % PALETTES.length];
+  const r = document.documentElement.style;
+  r.setProperty("--bg-a", p.a);
+  r.setProperty("--bg-b", p.b);
+  r.setProperty("--bg-c", p.c);
+}
+
+function renderStoryBar() {
+  const slide = state.slides[state.idx];
+  const bar = $("storyBar");
+
+  bar.innerHTML = MODULES.map((m, mIdx) => {
+    let pct = 0;
+    let cls = "";
+    if (slide.modIdx > mIdx) {
+      pct = 100;
+      cls = "done";
+    } else if (slide.modIdx === mIdx) {
+      const modSlides = state.slides
+        .map((s, i) => ({ s, i }))
+        .filter(x => x.s.modIdx === mIdx);
+      const pos = modSlides.findIndex(x => x.i === state.idx);
+      pct = Math.max(8, Math.round(((pos + 1) / modSlides.length) * 100));
+      cls = "active";
+    }
+    return `<div class="story-seg ${cls}" title="Module ${m.number}: ${esc(m.name)}"><i style="width:${pct}%"></i></div>`;
+  }).join("");
+
+  if (slide.kind === "intro") {
+    $("metaLeft").textContent = "MSt Healthcare Data Science";
+    $("metaRight").textContent = `8 Modules · ${TOTAL_TEACHERS} Teachers`;
+  } else if (slide.kind === "outro") {
+    $("metaLeft").textContent = "All 8 Modules Complete!";
+    $("metaRight").textContent = "100% Wrapped 🎉";
+  } else {
+    const m = MODULES[slide.modIdx];
+    $("metaLeft").textContent = `Module ${m.number} of ${MODULES.length} · ${m.name}`;
+    $("metaRight").textContent =
+      slide.tIdx !== undefined
+        ? `Teacher ${slide.tIdx + 1} / ${m.teachers.length}`
+        : m.dates;
+  }
+}
+
+function computeWrappedStats(entries) {
+  const rated = entries.length;
+  const yesCount = entries.filter(e => e.seeAgain === "yes").length;
+  const yesPct = rated ? Math.round((yesCount / rated) * 100) : 0;
+
+  const clarities = entries.map(e => Number(e.clarity)).filter(n => n > 0);
+  const avgClarity = clarities.length
+    ? (clarities.reduce((a, b) => a + b, 0) / clarities.length).toFixed(1)
+    : "-";
+
+  // Top energy picked
+  const energyCounts = {};
+  entries.forEach(e => { if (e.energy) energyCounts[e.energy] = (energyCounts[e.energy] || 0) + 1; });
+  const topEnergy = Object.entries(energyCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || "-";
+
+  // Favourite module (highest average clarity, tie-break by yes rate)
+  const byMod = {};
+  entries.forEach(e => {
+    const k = `Module ${e.moduleNumber}: ${e.moduleName}`;
+    byMod[k] = byMod[k] || { sum: 0, n: 0, yes: 0 };
+    if (Number(e.clarity)) { byMod[k].sum += Number(e.clarity); byMod[k].n++; }
+    if (e.seeAgain === "yes") byMod[k].yes++;
+  });
+  const topMod = Object.entries(byMod)
+    .filter(([, v]) => v.n > 0)
+    .sort((a, b) => (b[1].sum / b[1].n) - (a[1].sum / a[1].n) || b[1].yes - a[1].yes)[0]?.[0] || "-";
+
+  return { rated, yesPct, avgClarity, topEnergy, topMod };
+}
+
+function renderSlide() {
+  const slide = state.slides[state.idx];
+  setPalette(state.idx);
+  renderStoryBar();
+
+  let html = "";
+
+  if (slide.kind === "intro") {
+    const funkyLine = (word, offset = 0, extraCls = "") =>
+      `<span class="hero-line ${extraCls}">${[...word].map((ch, idx) =>
+        `<span class="hero-char" style="--i:${idx + offset}">${esc(ch)}</span>`
+      ).join("")}</span>`;
+    html = `
+      <span class="pill-tag">✨ MSt Healthcare Data Science · 2025–2026</span>
+      <h1 class="hero-title" aria-label="Teacher Wrapped!">
+        ${funkyLine("TEACHER", 0)}
+        ${funkyLine("WRAPPED!", 4, "pop")}
+      </h1>
+      <div class="actions">
+        <button class="btn btn-primary" id="startBtn" type="button">Let's Unwrap! 🚀</button>
+      </div>
+    `;
+  }
+
+  if (slide.kind === "module") {
+    const m = MODULES[slide.modIdx];
+    html = `
+      <h1 class="mega-title">AND NOW FOR<br><span class="pop-word">MODULE ${m.number}!</span></h1>
+      <div class="module-callout">
+        <p class="memory">
+          Remember when we were <span class="highlight">${esc(m.memoryVerb)}</span>
+          on <span class="date-hl">${esc(m.dates)}</span>?
+        </p>
+        <p class="hook">What did you think of your teachers??</p>
+      </div>
+      <div class="actions">
+        ${slide.modIdx > 0 ? `<button class="btn btn-ghost" id="backBtn" type="button">Back</button>` : ""}
+        <button class="btn btn-primary" id="goModuleBtn" type="button">Rate Module ${m.number}! ⚡</button>
+        <button class="btn btn-ghost" id="skipModBtn" type="button">Skip Module ⏭</button>
+      </div>
+    `;
+  }
+
+  if (slide.kind === "teacher") {
+    const m = MODULES[slide.modIdx];
+    const t = slide.teacher;
+    const roleCls = t.isSpecial ? "special" : t.isLead ? "lead" : "guest";
+    const roleText = t.isSpecial
+      ? "👑 Course Director · Module Lead · Teacher"
+      : t.isLead
+        ? "⭐ Module Lead"
+        : "🎤 Guest Speaker";
+    html = `
+      <span class="pill-tag">${m.emoji} Module ${m.number} · Teacher ${slide.tIdx + 1} of ${m.teachers.length}</span>
+      ${avatarHtml(t, false)}
+      <span class="role-pill ${roleCls}">${roleText}</span>
+      <div class="teacher-name">${esc(t.name)}</div>
+      ${t.isSpecial
+        ? `<div class="special-note">💛 <strong>A note from Fatemeh:</strong> "Feel free to also comment on the 3 roles I played: <em>module lead</em>, <em>teaching</em>, and <em>course directorship</em>. You guys are my critical friends!"</div>`
+        : `<p class="subcopy"><strong>${esc(m.name)}</strong> (${esc(m.dates)})</p>`}
+      <div class="actions">
+        <button class="btn btn-ghost" id="backBtn" type="button">Back</button>
+        <button class="btn btn-primary" id="goTeacherBtn" type="button">Rate Them! ⚡</button>
+        <button class="btn btn-ghost" id="skipTeacherBtn" type="button">Skip (missed session)</button>
+      </div>
+    `;
+  }
+
+  if (slide.kind === "question") {
+    const t = slide.teacher;
+    const q = slide.question;
+    const draft = state.drafts[t.key] || {};
+    const current = draft[q.key] || "";
+
+    let body = "";
+    if (q.type === "scale") {
+      body = `
+        <div class="emoji-row">
+          ${q.emojis.map((em, i) => {
+            const val = String(i + 1);
+            return `<button class="choice-btn emoji-btn ${current === val ? "selected" : ""}" data-val="${val}" type="button" aria-label="Rate ${val} out of 5">${em}</button>`;
+          }).join("")}
+        </div>
+        <div class="scale-ends"><span>${esc(q.low)}</span><span>${esc(q.high)}</span></div>
+      `;
+    } else if (q.type === "choice") {
+      body = `
+        <div class="choice-grid">
+          ${q.options.map(opt => `
+            <button class="choice-btn ${current === opt ? "selected" : ""}" data-val="${esc(opt)}" type="button">${esc(opt)}</button>
+          `).join("")}
+        </div>
+      `;
+    } else if (q.type === "text") {
+      body = `
+        <input class="text-input" id="textAns" type="text" maxlength="32" value="${esc(current)}" placeholder="${esc(q.placeholder)}" aria-label="${esc(q.prompt)}">
+        <div class="quick-chips">
+          ${(q.chips || []).map(ch => `<button class="chip" data-chip="${esc(ch)}" type="button">${esc(ch)}</button>`).join("")}
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" id="backBtn" type="button">Back</button>
+          <button class="btn btn-primary" id="nextTextBtn" type="button">Next →</button>
+          ${q.optional ? `<button class="btn btn-ghost" id="skipBtn" type="button">Skip</button>` : ""}
+        </div>
+      `;
+    } else if (q.type === "textarea") {
+      body = `
+        <div class="special-note">
+          "${esc(q.note)}"
+        </div>
+        <textarea class="text-area" id="textAreaAns" maxlength="1000" placeholder="${esc(q.placeholder)}" aria-label="${esc(q.note)}">${esc(current)}</textarea>
+        <div class="quick-chips">
+          ${(q.starters || []).map(st => `<button class="chip" data-starter="${esc(st)}" type="button">+ ${esc(st.replace(/:\s*$/, ""))}</button>`).join("")}
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" id="backBtn" type="button">Back</button>
+          <button class="btn btn-primary" id="nextAreaBtn" type="button">Next →</button>
+          ${q.optional ? `<button class="btn btn-ghost" id="skipBtn" type="button">Skip</button>` : ""}
+        </div>
+      `;
+    } else if (q.type === "yesno") {
+      body = `
+        <div class="verdict-grid">
+          <button class="choice-btn verdict-card verdict-yes" data-val="yes" type="button">
+            <span class="big-emoji">🙌</span>
+            <span>YES!</span>
+            <small>Book 'em again</small>
+          </button>
+          <button class="choice-btn verdict-card verdict-no" data-val="no" type="button">
+            <span class="big-emoji">😬</span>
+            <span>NOPE</span>
+            <small>Maybe someone else</small>
+          </button>
+        </div>
+      `;
+    }
+
+    const backBar = q.type !== "text" && q.type !== "textarea"
+      ? `<div class="actions"><button class="btn btn-ghost" id="backBtn" type="button">Back</button></div>`
+      : "";
+
+    html = `
+      <span class="pill-tag">${avatarHtml(t, true)} M${t.moduleNumber} · ${esc(t.name)} · Q${slide.qIdx + 1}/${slide.qTotal}</span>
+      <h2 class="q-title">${esc(q.prompt)}</h2>
+      ${body}
+      ${backBar}
+    `;
+  }
+
+  if (slide.kind === "fact") {
+    const nextLabel = slide.isVeryLastTeacher
+      ? "See My Full Wrapped! 🎉"
+      : slide.isLastTeacherOfModule
+        ? `On to Module ${slide.nextModuleNumber}! 🚀`
+        : "Next Teacher →";
+    html = `
+      <span class="pill-tag">🫧 Brain Break · Module ${MODULES[slide.modIdx].number}</span>
+      <div class="fact-card">
+        <span class="fact-badge">Random Fun Fact</span>
+        <p class="fact-text">${esc(slide.fact)}</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="nextFactBtn" type="button">${nextLabel}</button>
+      </div>
+    `;
+  }
+
+  if (slide.kind === "outro") {
+    const batch = state.submittedBatch || [];
+    const stats = computeWrappedStats(batch);
+    const failed = state.saveStatus && state.saveStatus.ok === false;
+    const sending = Boolean(state.submitting);
+    const statusText = sending
+      ? "Sending your anonymous responses..."
+      : (state.saveStatus?.message || "Saved anonymously!");
+    html = `
+      <span class="pill-tag">🎬 MSt HDS · That's A Wrap!</span>
+      <h1 class="mega-title">YOU'RE <span class="pop-word">DONE!</span></h1>
+      <div class="wrap-card">
+        <div class="wrap-card-head">
+          <h3>Your 2025-26 Wrap</h3>
+          <span class="stamp">🙌 ${stats.yesPct}% See Again</span>
+        </div>
+        <div class="wrap-rows">
+          <div class="wrap-row"><span>Teachers Rated</span><strong>${stats.rated} / ${TOTAL_TEACHERS}</strong></div>
+          <div class="wrap-row"><span>Avg Clarity</span><strong>${stats.avgClarity} / 5 ⭐</strong></div>
+          <div class="wrap-row"><span>Top Vibe Given</span><strong>${esc(stats.topEnergy)}</strong></div>
+          <div class="wrap-row"><span>Highest-Rated Module</span><strong>${esc(stats.topMod)}</strong></div>
+        </div>
+      </div>
+      <div>
+        <span class="status-pill">${esc(statusText)}</span>
+      </div>
+      <div class="actions">
+        ${failed ? `<button class="btn btn-primary" id="retryBtn" type="button">Retry Sending ↻</button>
+                    <button class="btn btn-ghost" id="backupBtn" type="button">⬇ Download Backup</button>` : ""}
+        ${!sending && !failed && !isLiveProduction() ? `<button class="btn btn-primary" id="againBtn" type="button">Start Fresh 🔁</button>` : ""}
+      </div>
+    `;
+  }
+
+  const mount = $("mount");
+  mount.innerHTML = `<section class="slide">${html}</section>`;
+  bindSlideEvents(slide);
+
+  const focusEl = mount.querySelector("input, textarea");
+  if (focusEl) focusEl.focus({ preventScroll: true });
+}
+
+async function finaliseAndGoOutro() {
+  if (state.submitting) return;
+  const entries = Object.values(state.drafts);
+  state.submittedBatch = entries;
+  state.idx = state.slides.length - 1;
+
+  if (!entries.length) {
+    state.saveStatus = { ok: true, mode: "empty", message: "No teachers were rated this run." };
+    renderSlide();
+    return;
+  }
+
+  state.submitting = true;
+  renderSlide();
+  state.saveStatus = await saveSubmission(entries);
+  state.submitting = false;
+  renderSlide();
+  if (state.saveStatus.ok) fireConfetti();
+}
+
+function jumpToNextAfterTeacher(slide) {
+  // Jump past this teacher's questions & fact break straight to the next teacher / next module / outro
+  const nextIdx = state.slides.findIndex((s, i) =>
+    i > state.idx && (s.kind === "teacher" || s.kind === "module" || s.kind === "outro")
+  );
+  if (nextIdx === -1 || state.slides[nextIdx].kind === "outro") {
+    finaliseAndGoOutro();
+  } else {
+    state.idx = nextIdx;
+    renderSlide();
+  }
+}
+
+function jumpToNextModule(modIdx) {
+  const nextIdx = state.slides.findIndex((s, i) =>
+    i > state.idx && ((s.kind === "module" && s.modIdx > modIdx) || s.kind === "outro")
+  );
+  if (nextIdx === -1 || state.slides[nextIdx].kind === "outro") {
+    finaliseAndGoOutro();
+  } else {
+    state.idx = nextIdx;
+    renderSlide();
+  }
+}
+
+function bindSlideEvents(slide) {
+  if (slide.kind === "intro") {
+    $("startBtn").onclick = () => { playPop(460); nextSlide(); };
+  }
+
+  if (slide.kind === "module") {
+    if ($("backBtn")) $("backBtn").onclick = () => { playPop(360); prevSlide(); };
+    $("goModuleBtn").onclick = () => { playPop(520); nextSlide(); };
+    $("skipModBtn").onclick = () => { playPop(380); jumpToNextModule(slide.modIdx); };
+  }
+
+  if (slide.kind === "teacher") {
+    $("backBtn").onclick = () => { playPop(360); prevSlide(); };
+    $("goTeacherBtn").onclick = () => { playPop(560); nextSlide(); };
+    $("skipTeacherBtn").onclick = () => {
+      playPop(380);
+      delete state.drafts[slide.teacher.key];
+      jumpToNextAfterTeacher(slide);
+    };
+  }
+
+  if (slide.kind === "question") {
+    const t = slide.teacher;
+    const q = slide.question;
+    const saveAnswer = val => {
+      state.drafts[t.key] = state.drafts[t.key] || {
+        moduleNumber: t.moduleNumber,
+        moduleName: t.moduleName,
+        role: t.role,
+        teacherId: t.key,
+        teacherName: t.name,
+      };
+      state.drafts[t.key][q.key] = val;
+      playPop(620);
+      nextSlide();
+    };
+
+    if ($("backBtn")) $("backBtn").onclick = () => { playPop(360); prevSlide(); };
+
+    if (q.type === "text") {
+      const inp = $("textAns");
+      $("nextTextBtn").onclick = () => saveAnswer(inp.value.trim().slice(0, 32));
+      inp.onkeydown = e => { if (e.key === "Enter") $("nextTextBtn").click(); };
+      if ($("skipBtn")) $("skipBtn").onclick = () => saveAnswer("");
+      document.querySelectorAll("[data-chip]").forEach(ch => {
+        ch.onclick = () => { inp.value = ch.dataset.chip; playPop(700); inp.focus(); };
+      });
+    } else if (q.type === "textarea") {
+      const area = $("textAreaAns");
+      $("nextAreaBtn").onclick = () => saveAnswer(area.value.trim().slice(0, 1000));
+      if ($("skipBtn")) $("skipBtn").onclick = () => saveAnswer("");
+      document.querySelectorAll("[data-starter]").forEach(btn => {
+        btn.onclick = () => {
+          const prefix = area.value && !area.value.endsWith("\n") ? "\n" : "";
+          area.value = (area.value + prefix + btn.dataset.starter).slice(0, 1000);
+          playPop(700);
+          area.focus();
+        };
+      });
+    } else {
+      document.querySelectorAll("[data-val]").forEach(btn => {
+        btn.onclick = () => saveAnswer(btn.dataset.val);
+      });
+    }
+  }
+
+  if (slide.kind === "fact") {
+    $("nextFactBtn").onclick = async () => {
+      playPop(680);
+      if (slide.isVeryLastTeacher) {
+        await finaliseAndGoOutro();
+      } else {
+        nextSlide();
+      }
+    };
+  }
+
+  if (slide.kind === "outro") {
+    if ($("retryBtn")) {
+      $("retryBtn").onclick = async () => {
+        if (state.submitting) return;
+        playPop(540);
+        state.submitting = true;
+        renderSlide();
+        state.saveStatus = await saveSubmission(state.submittedBatch || []);
+        state.submitting = false;
+        renderSlide();
+        if (state.saveStatus.ok) fireConfetti();
+      };
+    }
+    if ($("backupBtn")) {
+      $("backupBtn").onclick = () => {
+        downloadFile("mst-hds-feedback-backup.json", JSON.stringify(state.submittedBatch || [], null, 2), "application/json");
+      };
+    }
+    if ($("againBtn")) {
+      $("againBtn").onclick = () => {
+        playPop(500);
+        state.drafts = {};
+        state.submittedBatch = null;
+        state.saveStatus = null;
+        state.submitting = false;
+        state.slides = buildSlides();
+        state.idx = 0;
+        renderSlide();
+      };
+    }
+  }
+}
+
+function nextSlide() {
+  if (state.idx < state.slides.length - 1) {
+    state.idx++;
+    renderSlide();
+  }
+}
+function prevSlide() {
+  if (state.idx > 0) {
+    state.idx--;
+    renderSlide();
+  }
+}
+
+/* =========================================================================
+   PURE-CANVAS CONFETTI
+   ========================================================================= */
+function fireConfetti() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = $("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#ffe600", "#ff2e93", "#00f0ff", "#c4ff00", "#ffffff", "#ff6b00"];
+  const pieces = Array.from({ length: 110 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 220,
+    w: 9 + Math.random() * 9,
+    h: 6 + Math.random() * 8,
+    vx: (Math.random() - 0.5) * 5,
+    vy: 3 + Math.random() * 5.5,
+    rot: Math.random() * Math.PI * 2,
+    vr: (Math.random() - 0.5) * 0.25,
+    color: colors[Math.floor(Math.random() * colors.length)],
+  }));
+
+  let frames = 0;
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.strokeStyle = "#17082e";
+      ctx.lineWidth = 2;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (++frames < 160) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* =========================================================================
+   ORGANISER DRAWER (Inspect and Export Stored Responses)
+   ========================================================================= */
+function updateVaultBadge() {
+  $("respCount").textContent = String(readLocalResponses().length);
+}
+
+function renderDrawer() {
+  const rows = readLocalResponses();
+  $("storageModeNote").innerHTML =
+    CONFIG.storageMode === "local" || !CONFIG.endpointUrl
+      ? `Mode: <strong>Local POC Storage</strong> (saved in your browser's localStorage). To collect responses online from 16 students, set <code>storageMode</code> &amp; <code>endpointUrl</code> in <code>CONFIG</code> (see <code>apps-script.gs</code> or <code>worker.js</code>).`
+      : `Mode: <strong>${esc(CONFIG.storageMode)}</strong> → <code>${esc(CONFIG.endpointUrl)}</code>`;
+
+  const list = $("respList");
+  if (!rows.length) {
+    list.innerHTML = `<div class="resp-item">No responses saved yet! Complete the wrap (or skip through after rating a few teachers) to see stored entries here.</div>`;
+    return;
+  }
+  list.innerHTML = rows.slice().reverse().map((r, i) => `
+    <div class="resp-item">
+      <strong>#${rows.length - i} · M${esc(r.moduleNumber)} (${esc(r.moduleName)})</strong><br>
+      <strong>${esc(r.teacherName)}</strong> (${esc(r.role)}) · ${esc((r.submittedAt || "").slice(0, 16).replace("T", " "))}<br>
+      Clarity: <strong>${esc(r.clarity)}/5</strong> · Energy: <strong>${esc(r.energy)}</strong> · Word: <strong>${esc(r.oneWord || "-")}</strong> · See again: <strong>${esc(r.seeAgain)}</strong>
+      ${r.roleComments ? `<br>👑 <em>3 Roles Note:</em> ${esc(r.roleComments)}` : ""}
+    </div>
+  `).join("");
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$("soundBtn").onclick = () => {
+  state.soundOn = !state.soundOn;
+  $("soundBtn").textContent = state.soundOn ? "🔊 Pop SFX: On" : "🔇 Pop SFX: Off";
+  $("soundBtn").setAttribute("aria-pressed", String(state.soundOn));
+  if (state.soundOn) playPop(580);
+};
+
+$("vaultBtn").onclick = () => { renderDrawer(); $("drawerBackdrop").classList.add("open"); };
+$("closeDrawer").onclick = () => $("drawerBackdrop").classList.remove("open");
+$("drawerBackdrop").onclick = e => { if (e.target === $("drawerBackdrop")) $("drawerBackdrop").classList.remove("open"); };
+
+$("dlJsonBtn").onclick = () => {
+  downloadFile("mst-hds-teacher-wrapped.json", JSON.stringify(readLocalResponses(), null, 2), "application/json");
+};
+
+$("dlCsvBtn").onclick = () => {
+  const rows = readLocalResponses();
+  const cols = ["submittedAt", "moduleNumber", "moduleName", "role", "teacherId", "teacherName", "clarity", "energy", "oneWord", "roleComments", "seeAgain"];
+  const csvEsc = v => {
+    let s = String(v ?? "");
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  const lines = [cols.join(","), ...rows.map(r => cols.map(c => csvEsc(r[c])).join(","))];
+  downloadFile("mst-hds-teacher-wrapped.csv", lines.join("\n"), "text/csv");
+};
+
+$("clearLocalBtn").onclick = () => {
+  writeLocalResponses([]);
+  renderDrawer();
+};
+
+/* =========================================================================
+   BOOT
+   ========================================================================= */
+if (isLiveProduction() && !new URLSearchParams(location.search).has("organiser")) {
+  $("vaultBtn").style.display = "none";
+} else {
+  updateVaultBadge();
+}
+state.slides = buildSlides();
+renderSlide();
+</script>
+</body>
+</html>

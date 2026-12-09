@@ -650,6 +650,8 @@
     background: rgba(255,255,255,0.88);
     font-size: 0.98rem;
     padding: 12px 22px;
+    min-width: 110px;
+    text-align: center;
     box-shadow: 0 5px 0 var(--ink);
   }
 
@@ -798,20 +800,6 @@
     width: 100%;
     max-width: 560px;
     margin: 0 auto;
-  }
-  .fact-badge {
-    display: inline-block;
-    background: linear-gradient(180deg, rgba(240,120,175,0.45) 0%, rgba(235,82,151,0.22) 100%);
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    color: var(--ink);
-    border: none;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 8px 20px rgba(27,13,51,0.12);
-    border-radius: 999px;
-    padding: 7px 18px;
-    font-size: 0.92rem;
-    letter-spacing: 0.02em;
-    margin-bottom: 14px;
   }
   .fact-text {
     font-family: var(--font-display);
@@ -980,8 +968,8 @@
   </main>
 
   <div class="top-tools">
-    <button class="tool-pill" id="soundBtn" type="button" aria-pressed="false">🔇 Pop SFX: Off</button>
-    <button class="tool-pill" id="vaultBtn" type="button">📦 Responses <span class="badge" id="respCount">0</span></button>
+    <button class="tool-pill" id="soundBtn" type="button" aria-pressed="false">Pop SFX: Off</button>
+    <button class="tool-pill" id="vaultBtn" type="button">Responses <span class="badge" id="respCount">0</span></button>
   </div>
 
   <!-- Organiser Drawer: inspect and export stored responses -->
@@ -1120,8 +1108,8 @@ const CONFIG = {
       label: "Lesson Clarity",
       type: "scale",
       prompt: "How clear were their explanations?",
-      low: "Total fog 🌫️",
-      high: "Crystal clear 💎",
+      low: "Total fog",
+      high: "Crystal clear",
       emojis: ["😵‍💫", "😕", "😌", "🤩", "🧠"],
     },
     {
@@ -1144,7 +1132,7 @@ const CONFIG = {
       type: "text",
       prompt: "Drop one word (or quick tag) for them!",
       placeholder: "e.g. iconic, sharp, tough…",
-      chips: ["Iconic ✨", "Patient 💛", "Inspiring 🚀", "Fast-paced ⚡", "Funny 😂", "Strict 📏"],
+      chips: ["Iconic", "Patient", "Inspiring", "Fast-paced", "Funny", "Strict"],
       optional: true,
     },
     {
@@ -1512,7 +1500,7 @@ function renderSlide() {
         `<span class="hero-char" style="--i:${idx + offset}">${esc(ch)}</span>`
       ).join("")}</span>`;
     html = `
-      <span class="pill-tag">✨ MSt Healthcare Data Science · 2025–2026</span>
+      <span class="pill-tag">MSt Healthcare Data Science · 2025-2026</span>
       <h1 class="hero-title" aria-label="Teacher Wrapped!">
         ${funkyLine("TEACHER", 0)}
         ${funkyLine("WRAPPED!", 4, "pop")}
@@ -1537,7 +1525,7 @@ function renderSlide() {
       <div class="actions">
         ${slide.modIdx > 0 ? `<button class="btn btn-ghost" id="backBtn" type="button">Back</button>` : ""}
         <button class="btn btn-primary" id="goModuleBtn" type="button">Rate Module ${m.number}! ⚡</button>
-        <button class="btn btn-ghost" id="skipModBtn" type="button">Skip Module ⏭</button>
+        <button class="btn btn-ghost" id="skipModBtn" type="button">Skip Module</button>
       </div>
     `;
   }
@@ -1547,12 +1535,12 @@ function renderSlide() {
     const t = slide.teacher;
     const roleCls = t.isSpecial ? "special" : t.isLead ? "lead" : "guest";
     const roleText = t.isSpecial
-      ? "👑 Course Director · Module Lead · Teacher"
+      ? "Course Director · Module Lead · Teacher"
       : t.isLead
-        ? "⭐ Module Lead"
-        : "🎤 Guest Speaker";
+        ? "Module Lead"
+        : "Guest Speaker";
     html = `
-      <span class="pill-tag">${m.emoji} Module ${m.number} · Teacher ${slide.tIdx + 1} of ${m.teachers.length}</span>
+      <span class="pill-tag">Module ${m.number} · Teacher ${slide.tIdx + 1} of ${m.teachers.length}</span>
       ${avatarHtml(t, false)}
       <span class="role-pill ${roleCls}">${roleText}</span>
       <div class="teacher-name">${esc(t.name)}</div>
@@ -1562,7 +1550,7 @@ function renderSlide() {
       <div class="actions">
         <button class="btn btn-ghost" id="backBtn" type="button">Back</button>
         <button class="btn btn-primary" id="goTeacherBtn" type="button">Rate Them! ⚡</button>
-        <button class="btn btn-ghost" id="skipTeacherBtn" type="button">Skip (missed session)</button>
+        <button class="btn btn-ghost" id="skipTeacherBtn" type="button">Skip</button>
       </div>
     `;
   }
@@ -1655,9 +1643,8 @@ function renderSlide() {
         ? `On to Module ${slide.nextModuleNumber}! 🚀`
         : "Next Teacher →";
     html = `
-      <span class="pill-tag">🫧 Brain Break · Module ${MODULES[slide.modIdx].number}</span>
+      <span class="pill-tag">Brain Break · Module ${MODULES[slide.modIdx].number}</span>
       <div class="fact-card">
-        <span class="fact-badge">Random Fun Fact</span>
         <p class="fact-text">${esc(slide.fact)}</p>
       </div>
       <div class="actions">
@@ -1675,7 +1662,7 @@ function renderSlide() {
       ? "Sending your anonymous responses..."
       : (state.saveStatus?.message || "Saved anonymously!");
     html = `
-      <span class="pill-tag">🎬 MSt HDS · That's A Wrap!</span>
+      <span class="pill-tag">MSt HDS · That's A Wrap!</span>
       <h1 class="mega-title">YOU'RE <span class="pop-word">DONE!</span></h1>
       <div class="wrap-card">
         <div class="wrap-card-head">
@@ -1959,7 +1946,7 @@ function downloadFile(filename, content, mime) {
 
 $("soundBtn").onclick = () => {
   state.soundOn = !state.soundOn;
-  $("soundBtn").textContent = state.soundOn ? "🔊 Pop SFX: On" : "🔇 Pop SFX: Off";
+  $("soundBtn").textContent = state.soundOn ? "Pop SFX: On" : "Pop SFX: Off";
   $("soundBtn").setAttribute("aria-pressed", String(state.soundOn));
   if (state.soundOn) playPop(580);
 };

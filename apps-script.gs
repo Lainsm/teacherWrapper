@@ -31,8 +31,8 @@ const HEADERS = [
 function clean(value, maxLen) {
   const limit = maxLen || 80;
   const s = String(value ?? "").trim().slice(0, limit);
-  // Neutralise spreadsheet formula injection (=, +, -, @)
-  return /^[=+\-@]/.test(s) ? "'" + s : s;
+  // Neutralise spreadsheet formula injection (=, +, -, @, tab, CR)
+  return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
 }
 
 function getOrCreateSheet() {
@@ -51,10 +51,27 @@ function getOrCreateSheet() {
 }
 
 function doPost(e) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(25000);
+  if (!e || !e.postData || !e.postData.contents) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "empty" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  let body;
   try {
-    const body = JSON.parse(e.postData.contents);
+    body = JSON.parse(e.postData.contents);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "invalid_json" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(25000);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "busy" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  try {
     const entries = Array.isArray(body.entries) ? body.entries : [body];
     const sheet = getOrCreateSheet();
 

@@ -1344,6 +1344,8 @@ const TOTAL_TEACHERS = MODULES.reduce((sum, m) => sum + m.teachers.length, 0);
 const state = {
   slides: [],
   idx: 0,
+  history: [], // exact navigation stack so Back after Skip returns to the skipped slide
+  autoAdvanceTimer: null,
   drafts: {}, // keyed by teacher.key
   sentKeys: new Set(), // teacher keys already saved to intake
   inFlightKeys: new Set(), // teacher keys currently being sent
@@ -1425,7 +1427,7 @@ function readLocalResponses() {
 }
 
 function writeLocalResponses(rows) {
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(rows));
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(rows)); } catch { /* ignore private mode quota */ }
   updateVaultBadge();
 }
 
@@ -1912,7 +1914,8 @@ async function finaliseAndGoOutro() {
   renderSlide();
   const res = await flushPendingQueue();
   state.submitting = false;
-  state.saveStatus = res.ok
+  const allSaved = res.ok && state.pendingQueue.size === 0;
+  state.saveStatus = allSaved
     ? {
         ok: true,
         mode: res.mode,
@@ -1923,10 +1926,19 @@ async function finaliseAndGoOutro() {
     : {
         ok: false,
         mode: "error",
-        message: `${state.pendingQueue.size} rating(s) could not be sent. Check your connection and tap Retry.`,
+        message: `${state.pendingQueue.size || 1} rating(s) could not be sent. Check your connection and tap Retry.`,
       };
   renderSlide();
   if (state.saveStatus.ok) fireConfetti();
+}
+
+function goToSlide(nextIdx) {
+  clearTimeout(state.autoAdvanceTimer);
+  state.autoAdvanceTimer = null;
+  if (nextIdx === state.idx || nextIdx < 0 || nextIdx >= state.slides.length) return;
+  state.history.push(state.idx);
+  state.idx = nextIdx;
+  renderSlide();
 }
 
 function jumpToNextAfterTeacher(slide) {
@@ -1937,8 +1949,7 @@ function jumpToNextAfterTeacher(slide) {
   if (nextIdx === -1 || state.slides[nextIdx].kind === "outro") {
     finaliseAndGoOutro();
   } else {
-    state.idx = nextIdx;
-    renderSlide();
+    goToSlide(nextIdx);
   }
 }
 
@@ -1949,8 +1960,7 @@ function jumpToNextModule(modIdx) {
   if (nextIdx === -1 || state.slides[nextIdx].kind === "outro") {
     finaliseAndGoOutro();
   } else {
-    state.idx = nextIdx;
-    renderSlide();
+    goToSlide(nextIdx);
   }
 }
 
@@ -2012,7 +2022,12 @@ function bindSlideEvents(slide) {
 
           // Auto-advance smoothly as soon as both Teaching and Resources are picked!
           if (d[q.teaching.key] && d[q.resources.key] && !wasBoth) {
-            setTimeout(() => nextSlide(), 220);
+            const originIdx = state.idx;
+            clearTimeout(state.autoAdvanceTimer);
+            state.autoAdvanceTimer = setTimeout(() => {
+              state.autoAdvanceTimer = null;
+              if (state.idx === originIdx) nextSlide();
+            }, 220);
           }
         };
       });
@@ -2020,6 +2035,12 @@ function bindSlideEvents(slide) {
       const box = $("commentBox");
       const nudgeBox = $("verdictNudge");
       const grid = $("verdictGrid");
+
+      // Preserve typed comment even if the student clicks Back to adjust Screen 1
+      box.oninput = () => {
+        const d = ensureDraft();
+        d.comments = box.value.slice(0, 1000);
+      };
 
       document.querySelectorAll("[data-verdict]").forEach(btn => {
         btn.onclick = () => {
@@ -2106,6 +2127,9 @@ function bindSlideEvents(slide) {
       $("againBtn").onclick = () => {
         playPop(500);
         state.drafts = {};
+        state.history = [];
+        clearTimeout(state.autoAdvanceTimer);
+        state.autoAdvanceTimer = null;
         state.sentKeys = new Set();
         state.inFlightKeys = new Set();
         state.pendingQueue = new Map();
@@ -2122,13 +2146,21 @@ function bindSlideEvents(slide) {
 }
 
 function nextSlide() {
+  clearTimeout(state.autoAdvanceTimer);
+  state.autoAdvanceTimer = null;
   if (state.idx < state.slides.length - 1) {
+    state.history.push(state.idx);
     state.idx++;
     renderSlide();
   }
 }
 function prevSlide() {
-  if (state.idx > 0) {
+  clearTimeout(state.autoAdvanceTimer);
+  state.autoAdvanceTimer = null;
+  if (state.history.length > 0) {
+    state.idx = state.history.pop();
+    renderSlide();
+  } else if (state.idx > 0) {
     state.idx--;
     renderSlide();
   }

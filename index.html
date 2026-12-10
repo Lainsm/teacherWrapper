@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e85499" id="themeColor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Teacher Wrapped</title>
 <style>
   :root {
@@ -27,9 +29,15 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; min-height: 100dvh; }
-
+  html {
+    height: 100%;
+    min-height: 100dvh;
+    background-color: var(--bg-a);
+    transition: background-color 0.65s ease;
+  }
   body {
+    height: 100%;
+    min-height: 100dvh;
     font-family: var(--font-body);
     font-weight: 800;
     color: var(--ink);
@@ -38,15 +46,16 @@
       radial-gradient(110% 90% at 88% 18%, var(--bg-b) 0%, transparent 58%),
       radial-gradient(120% 100% at 50% 92%, var(--bg-c) 0%, transparent 68%),
       linear-gradient(135deg, var(--bg-a), var(--bg-c));
-    transition: background 0.65s ease;
+    background-color: var(--bg-a);
+    transition: background 0.65s ease, background-color 0.65s ease;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Flowing colourful lava lamp: 100% GPU-composited (zero full-screen blur repaints) */
+  /* Flowing colourful lava lamp: 100% GPU-composited (extends behind iOS Dynamic Island & home bar) */
   .stage-bg {
     position: fixed;
-    inset: 0;
+    inset: -80px;
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
@@ -126,7 +135,7 @@
   /* Spotify-Wrapped style 8-module segmented story bar */
   .story-wrap {
     position: fixed;
-    top: 12px;
+    top: calc(12px + env(safe-area-inset-top));
     left: 50%;
     transform: translateX(-50%);
     width: min(720px, calc(100% - 28px));
@@ -167,8 +176,8 @@
   /* Bottom-right mini controls (sound + POC response viewer) */
   .top-tools {
     position: fixed;
-    bottom: 14px;
-    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    right: calc(14px + env(safe-area-inset-right));
     z-index: 20;
     display: flex;
     gap: 8px;
@@ -219,7 +228,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 82px 20px 82px;
+    padding: calc(78px + env(safe-area-inset-top)) 20px calc(82px + env(safe-area-inset-bottom));
   }
 
   #mount {
@@ -342,11 +351,18 @@
   .mega-title {
     width: 100%;
     text-align: center;
-    font-size: clamp(3rem, 11.5vw, 6.2rem);
+    font-size: clamp(2.6rem, 11vw, 6.2rem);
     color: var(--white);
-    -webkit-text-stroke: 4px var(--ink);
-    paint-order: stroke fill;
-    text-shadow: 0 8px 0 var(--ink);
+    text-shadow:
+      -2px -2px 0 var(--ink),
+       2px -2px 0 var(--ink),
+      -2px  2px 0 var(--ink),
+       2px  2px 0 var(--ink),
+       0    3px 0 var(--ink),
+       0    4px 0 var(--ink),
+       0    5px 0 var(--ink),
+       0    6px 0 var(--ink),
+       0   12px 24px rgba(27, 13, 51, 0.28);
     margin: 4px auto 20px;
   }
   .mega-title .pop-word {
@@ -354,22 +370,22 @@
     color: var(--yellow);
   }
 
-  /* Massive funky 3D groovy hero title for Teacher Wrapped */
+  /* Massive funky 3D groovy hero title for Teacher Wrapped (solid connected extrusion on iOS & Chrome) */
   .hero-title {
     width: 100%;
     max-width: 100%;
     text-align: center;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: clamp(3.4rem, 12.8vw, 8.2rem);
-    line-height: 0.9;
+    font-size: clamp(3.3rem, 12.6vw, 8.2rem);
+    line-height: 0.92;
     letter-spacing: -0.02em;
     margin: 10px auto 28px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
   }
   .hero-line {
     display: inline-flex;
@@ -380,32 +396,30 @@
   .hero-char {
     display: inline-block;
     color: var(--white);
-    -webkit-text-stroke: clamp(3px, 0.55vw, 6px) var(--ink);
-    paint-order: stroke fill;
+    --ext: var(--cyan);
     text-shadow:
-      0 4px 0 var(--ink),
-      0 9px 0 var(--cyan),
-      0 13px 0 var(--ink),
-      0 22px 32px rgba(27, 13, 51, 0.34);
+      -2px -2px 0 var(--ink),
+       2px -2px 0 var(--ink),
+      -2px  2px 0 var(--ink),
+       2px  2px 0 var(--ink),
+       0    3px 0 var(--ink),
+       0    4px 0 var(--ext),
+       0    5px 0 var(--ext),
+       0    6px 0 var(--ext),
+       0    7px 0 var(--ink),
+       0    8px 0 var(--ink),
+       0   16px 26px rgba(27, 13, 51, 0.3);
     animation: groovyBob 2.6s ease-in-out infinite;
     animation-delay: calc(var(--i) * 0.09s);
   }
-  .hero-line.pop .hero-char {
-    color: #ff6b9d;
-    text-shadow:
-      0 4px 0 var(--ink),
-      0 9px 0 #7b42f6,
-      0 13px 0 var(--ink),
-      0 22px 34px rgba(27, 13, 51, 0.36);
-  }
-  .hero-line.pop .hero-char:nth-child(1) { color: #ff6b9d; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #7b42f6, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
-  .hero-line.pop .hero-char:nth-child(2) { color: #ff9f43; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #eb4d88, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
-  .hero-line.pop .hero-char:nth-child(3) { color: #ffe156; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #ff6f3c, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
-  .hero-line.pop .hero-char:nth-child(4) { color: #7bed9f; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #20bf6b, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
-  .hero-line.pop .hero-char:nth-child(5) { color: #54e3f0; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #3867d6, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
-  .hero-line.pop .hero-char:nth-child(6) { color: #70a1ff; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #8854d0, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
-  .hero-line.pop .hero-char:nth-child(7) { color: #c77dff; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #eb4d88, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
-  .hero-line.pop .hero-char:nth-child(8) { color: #ff5e9c; text-shadow: 0 4px 0 var(--ink), 0 9px 0 #ffd166, 0 13px 0 var(--ink), 0 22px 34px rgba(27,13,51,0.34); }
+  .hero-line.pop .hero-char:nth-child(1) { color: #ff6b9d; --ext: #7b42f6; }
+  .hero-line.pop .hero-char:nth-child(2) { color: #ff9f43; --ext: #eb4d88; }
+  .hero-line.pop .hero-char:nth-child(3) { color: #ffe156; --ext: #ff6f3c; }
+  .hero-line.pop .hero-char:nth-child(4) { color: #7bed9f; --ext: #20bf6b; }
+  .hero-line.pop .hero-char:nth-child(5) { color: #54e3f0; --ext: #3867d6; }
+  .hero-line.pop .hero-char:nth-child(6) { color: #70a1ff; --ext: #8854d0; }
+  .hero-line.pop .hero-char:nth-child(7) { color: #c77dff; --ext: #eb4d88; }
+  .hero-line.pop .hero-char:nth-child(8) { color: #ff5e9c; --ext: #ffd166; }
   @keyframes groovyBob {
     0%, 100% { transform: translateY(0) scale(1, 1) rotate(-2deg); }
     50%      { transform: translateY(-10px) scale(1.04, 0.97) rotate(2.5deg); }
@@ -446,13 +460,16 @@
   }
   .module-callout .hook {
     font-family: var(--font-display);
-    font-size: clamp(1.45rem, 4.5vw, 2.1rem);
+    font-size: clamp(1.4rem, 4.5vw, 2.05rem);
     text-transform: uppercase;
     color: var(--pink);
-    -webkit-text-stroke: 1.5px var(--ink);
-    paint-order: stroke fill;
-    text-shadow: 0 3px 0 var(--ink);
-    line-height: 1.05;
+    text-shadow:
+      -1.5px -1.5px 0 var(--ink),
+       1.5px -1.5px 0 var(--ink),
+      -1.5px  1.5px 0 var(--ink),
+       1.5px  1.5px 0 var(--ink),
+       0      3px   0 var(--ink);
+    line-height: 1.08;
   }
 
   .teacher-name {
@@ -504,9 +521,12 @@
     font-family: var(--font-display);
     font-size: clamp(2.8rem, 9vw, 3.8rem);
     color: var(--white);
-    -webkit-text-stroke: 3px var(--ink);
-    paint-order: stroke fill;
-    text-shadow: 4px 4px 0 var(--ink);
+    text-shadow:
+      -2px -2px 0 var(--ink),
+       2px -2px 0 var(--ink),
+      -2px  2px 0 var(--ink),
+       2px  2px 0 var(--ink),
+       0    4px 0 var(--ink);
     letter-spacing: 0.02em;
     user-select: none;
   }
@@ -554,11 +574,17 @@
   .q-title {
     width: 100%;
     text-align: center;
-    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-size: clamp(1.9rem, 7vw, 3.4rem);
     color: var(--white);
-    -webkit-text-stroke: 3px var(--ink);
-    paint-order: stroke fill;
-    text-shadow: 5px 6px 0 var(--ink);
+    text-shadow:
+      -2px -2px 0 var(--ink),
+       2px -2px 0 var(--ink),
+      -2px  2px 0 var(--ink),
+       2px  2px 0 var(--ink),
+       0    3px 0 var(--ink),
+       0    4px 0 var(--ink),
+       0    5px 0 var(--ink),
+       0   10px 20px rgba(27, 13, 51, 0.25);
     margin: 0 auto 24px;
   }
 
@@ -1575,6 +1601,8 @@ function setPalette(idx) {
   r.setProperty("--bg-a", p.a);
   r.setProperty("--bg-b", p.b);
   r.setProperty("--bg-c", p.c);
+  const tc = $("themeColor");
+  if (tc) tc.setAttribute("content", p.a);
 }
 
 function renderStoryBar() {

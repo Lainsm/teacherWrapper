@@ -22,11 +22,10 @@ const HEADERS = [
   "role",
   "teacherId",
   "teacherName",
-  "clarity",
-  "energy",
-  "oneWord",
-  "roleComments",
+  "teachingQuality",
+  "resourceQuality",
   "seeAgain",
+  "comments",
 ];
 
 function clean(value, maxLen) {
@@ -67,11 +66,10 @@ function doPost(e) {
       clean(item.role, 60),
       clean(item.teacherId, 80),
       clean(item.teacherName, 80),
-      clean(item.clarity, 10),
-      clean(item.energy, 40),
-      clean(item.oneWord, 40),
-      clean(item.roleComments, 1000),
+      clean(item.teachingQuality, 10),
+      clean(item.resourceQuality, 10),
       clean(item.seeAgain, 10),
+      clean(item.comments, 1000),
     ]);
 
     if (rows.length > 0) {

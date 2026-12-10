@@ -1346,6 +1346,7 @@ const state = {
   idx: 0,
   drafts: {}, // keyed by teacher.key
   sentKeys: new Set(), // teacher keys already saved to intake
+  inFlightKeys: new Set(), // teacher keys currently being sent
   pendingQueue: new Map(), // completed teachers waiting to flush or retry
   flushPromise: null,
   submittedBatch: null,
@@ -1488,10 +1489,12 @@ async function saveSubmission(entries) {
   }
 }
 
-// Starts saving on YES/NO tap (during the fun fact break), and confirms on Next Teacher click.
+// Non-blocking auto-batching background queue:
+// Saves each completed teacher immediately in the background without ever pausing the UI.
+// If a user taps quickly through multiple teachers, they batch automatically into one fast Sheet write!
 function enqueueTeacherSave(teacherKey) {
   const entry = state.drafts[teacherKey];
-  if (!entry || state.sentKeys.has(teacherKey)) {
+  if (!entry || state.sentKeys.has(teacherKey) || state.inFlightKeys.has(teacherKey)) {
     return Promise.resolve({ ok: true, mode: "already-sent" });
   }
   state.pendingQueue.set(teacherKey, { ...entry });
@@ -1505,16 +1508,24 @@ function flushPendingQueue() {
     let lastResult = { ok: true, mode: isLiveProduction() ? CONFIG.storageMode : "local" };
     while (state.pendingQueue.size > 0) {
       const batchPairs = [...state.pendingQueue.entries()];
+      batchPairs.forEach(([key]) => {
+        state.pendingQueue.delete(key);
+        state.inFlightKeys.add(key);
+      });
       const batchEntries = batchPairs.map(([, entry]) => entry);
       const res = await saveSubmission(batchEntries);
       lastResult = res;
       if (res.ok) {
         batchPairs.forEach(([key]) => {
+          state.inFlightKeys.delete(key);
           state.sentKeys.add(key);
-          state.pendingQueue.delete(key);
         });
       } else {
-        // Keep unsent items in pendingQueue for automatic retry on the next teacher or at the end
+        // Put unsent items back in pendingQueue for automatic retry on the next teacher or at the end
+        batchPairs.forEach(([key, entry]) => {
+          state.inFlightKeys.delete(key);
+          if (!state.sentKeys.has(key)) state.pendingQueue.set(key, entry);
+        });
         break;
       }
     }
@@ -1525,6 +1536,28 @@ function flushPendingQueue() {
 
   return state.flushPromise;
 }
+
+// Safety net: if a student closes their tab mid-wrap, send any queued teachers via sendBeacon
+window.addEventListener("pagehide", () => {
+  if (!isLiveProduction() || state.pendingQueue.size === 0 || !navigator.sendBeacon) return;
+  const entries = [...state.pendingQueue.values()].map(e => ({
+    submittedAt: new Date().toISOString(),
+    moduleNumber: e.moduleNumber,
+    moduleName: e.moduleName,
+    role: e.role,
+    teacherId: e.teacherId,
+    teacherName: e.teacherName,
+    teachingQuality: e.teachingQuality || "",
+    resourceQuality: e.resourceQuality || "",
+    seeAgain: e.seeAgain || "",
+    comments: e.comments || "",
+  }));
+  const blob = new Blob([JSON.stringify({ entries })], { type: "text/plain;charset=utf-8" });
+  if (navigator.sendBeacon(CONFIG.endpointUrl, blob)) {
+    state.pendingQueue.forEach((_, key) => state.sentKeys.add(key));
+    state.pendingQueue.clear();
+  }
+});
 
 /* =========================================================================
    RENDER ENGINE
@@ -1854,9 +1887,9 @@ async function finaliseAndGoOutro() {
     return;
   }
 
-  // Enqueue any rated teacher not yet sent (safety net)
+  // Enqueue any rated teacher not yet sent or currently in flight (safety net)
   entries.forEach(e => {
-    if (e.teacherId && !state.sentKeys.has(e.teacherId) && !state.pendingQueue.has(e.teacherId)) {
+    if (e.teacherId && !state.sentKeys.has(e.teacherId) && !state.inFlightKeys.has(e.teacherId) && !state.pendingQueue.has(e.teacherId)) {
       state.pendingQueue.set(e.teacherId, { ...e });
     }
   });
@@ -2033,31 +2066,14 @@ function bindSlideEvents(slide) {
   }
 
   if (slide.kind === "fact") {
-    const btn = $("nextFactBtn");
-    const statusBox = $("factStatus");
-    const origLabel = btn.textContent;
-    btn.onclick = async () => {
-      if (btn.disabled) return;
+    $("nextFactBtn").onclick = async () => {
       playPop(680);
-
-      // If the save started on YES/NO hasn't finished yet (or needs retry), wait and confirm here
-      if (!state.sentKeys.has(slide.teacher.key)) {
-        btn.disabled = true;
-        btn.textContent = "Saving...";
-        statusBox.innerHTML = "";
-
-        const res = await enqueueTeacherSave(slide.teacher.key);
-        if (!res.ok) {
-          btn.disabled = false;
-          btn.textContent = origLabel;
-          statusBox.innerHTML = `<span class="status-pill">Could not save just now. Check your connection and tap again.</span>`;
-          return;
-        }
-      }
-
+      // Never block mid-wrap: background queue batches & saves smoothly while the user moves at full speed!
       if (slide.isVeryLastTeacher) {
         await finaliseAndGoOutro();
       } else {
+        // Kick the queue in case a previous save had a brief blip
+        if (state.pendingQueue.size > 0) flushPendingQueue();
         nextSlide();
       }
     };
@@ -2091,6 +2107,7 @@ function bindSlideEvents(slide) {
         playPop(500);
         state.drafts = {};
         state.sentKeys = new Set();
+        state.inFlightKeys = new Set();
         state.pendingQueue = new Map();
         state.flushPromise = null;
         state.submittedBatch = null;

@@ -16,7 +16,7 @@ Instead of sending a sleepy 40-row spreadsheet survey at the end of the MSt in H
   1. **Teaching & Resources**: two quick 1-5 emoji rows on one card (plus a **No resources / N/A** chip) that auto-advance as soon as both are tapped.
   2. **Would you take them again? + Free-Text Note**: big **YES! / NOPE** cards plus an optional note box (*and a special **Critical Friends** 3-role prompt exclusively for Course Director Fatemeh Torabi*).
 - **46 Healthcare & Health Data Science Brain Breaks**: a unique fun fact pops up between teachers (from Florence Nightingale's rose chart and John Snow's Soho pump to UK Biobank, ICD-10 oddities, and EHR label leakage).
-- **Local portraits with zero external trackers**: 35 teacher portraits are bundled locally in `avatars/`, with bold monogram fallbacks for the remaining 6.
+- **Local portraits with zero external trackers**: 34 teacher portraits are bundled locally in `avatars/`, with bold monogram fallbacks for the remaining 7.
 - **Final Wrapped Card + Confetti**: recaps your personal stats (teachers rated, % See Again, average teaching & resource scores, and your highest-rated module).
 
 ---
@@ -34,7 +34,7 @@ Built for a 16-student cohort online without paying a penny or collecting a sing
 ## 🗂️ Inside the repo
 
 - `index.html` : The entire self-contained frontend (HTML, CSS, JS, zero build step, zero dependencies).
-- `avatars/` : 35 optimised local portraits (drop `<slug>.jpg` in here to add any of the remaining 6: `allan-lui.jpg`, `luis-tobalina.jpg`, `lucia-estelles.jpg`, `monica-della-rosa.jpg`, `zainab-tatis.jpg`, `fiona-heenrik.jpg`).
+- `avatars/` : 34 optimised local portraits (drop `<slug>.jpg` in here to add any of the remaining 7: `allan-lui.jpg`, `luis-tobalina.jpg`, `lucia-estelles.jpg`, `monica-della-rosa.jpg`, `zainab-tatis.jpg`, `fiona-heenrik.jpg`, `char-leung.jpg`).
 - `apps-script.gs` : The Google Sheets Apps Script backend that powers live anonymous intake.
 
 ---
